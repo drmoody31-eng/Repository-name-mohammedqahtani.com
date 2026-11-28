@@ -162,6 +162,19 @@ footer nav a{text-decoration:none}
   var TIKTOK_ID='D7ILN63C77U3JKUGBG20';
   var META_ID=''; // Meta pixel stays off until the Meta ads project sends its pixel ID
 
+  // TikTok guard: never send a phone number or email to TikTok, even while its automatic matching is on in Events Manager
+  if(TIKTOK_ID&&!window.mqNative){
+    var NT=window.mqNative={f:window.fetch,b:navigator.sendBeacon?navigator.sendBeacon.bind(navigator):null,o:XMLHttpRequest.prototype.open,s:XMLHttpRequest.prototype.send};
+    var isTT=function(u){return /tiktok/i.test(String(u&&u.url||u))};
+    var walk=function(x){ if(Array.isArray(x)){for(var i=x.length-1;i>=0;i--){if(x[i]&&x[i].event==='EnrichAM')x.splice(i,1);else walk(x[i])}}
+      else if(x&&typeof x==='object'){Object.keys(x).forEach(function(k){ if(k==='user'&&x[k]&&typeof x[k]==='object'){Object.keys(x[k]).forEach(function(u){if(/phone|email|auto_/i.test(u))delete x[k][u]})} else walk(x[k]) })} };
+    var clean=function(b){ if(b==null)return b; if(typeof b!=='string')return null; try{var j=JSON.parse(b); if(j&&j.event==='EnrichAM')return null; walk(j); return JSON.stringify(j)}catch(e){return /phone|email|%40/i.test(b)?null:b} };
+    window.fetch=function(u,o){ if(isTT(u)&&o&&'body' in o){var c=clean(o.body); if(c===null)return Promise.resolve(new Response('{}')); o=Object.assign({},o,{body:c})} return window.mqNative.f.call(window,u,o) };
+    if(NT.b) navigator.sendBeacon=function(u,b){ if(isTT(u)){b=clean(b); if(b===null)return true} return window.mqNative.b(u,b) };
+    XMLHttpRequest.prototype.open=function(m,u){this.mqU=u;return window.mqNative.o.apply(this,arguments)};
+    XMLHttpRequest.prototype.send=function(b){ if(isTT(this.mqU)){b=clean(b); if(b===null)return} return window.mqNative.s.call(this,b) };
+  }
+
   var t0=Date.now();
   function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
   function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
