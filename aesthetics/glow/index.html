@@ -147,36 +147,85 @@ footer nav a{text-decoration:none}
 </div></div>
 <script>
 {
-  var LINE='glow', LINE_AR='نضارة البشرة', WA_TEXT="مرحبا، حابة أحجز موعد لنضارة البشرة";
+  // ===== per page =====
+  var LINE='glow', LINE_AR='نضارة البشرة', LETTER='G', LCODE='GLW', TTCODE='GL', WA_TEXT="مرحبا، حابة أحجز موعد لنضارة البشرة";
+  // ===== shared settings (same on all four pages) =====
+  var PHONE='966500098821';
+  // callback form: name + phone go ONLY here (callback sheet), as before
   var FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSd3g9MuypFfkrn9O0tdzzYjrdY3c_xFYjofgrMQSugbRVX2Lw/formResponse';
   var F={name:'entry.67612867',phone:'entry.2087650039',line:'entry.1710136460',src:'entry.480254756'};
-  var WA_LABEL='AW-18085047456/MuPgCKXzyJ4cEKDZz69D';
-  var FORM_LABEL=''; // Google Ads "form lead" conversion label: set when the Google ads project creates it
+  // taps sheet "نقرات صفحات التجميل": one row per WhatsApp tap, call tap and form send. No names, no phone numbers.
+  var TAP_URL='https://docs.google.com/forms/d/e/1FAIpQLSd2X29DXk5GUTEtzT_tdt8cv6VVHUsd8LHYw8nYaCdtVscxkA/formResponse';
+  var T={code:'entry.71998900',page:'entry.2120169931',action:'entry.1772911543',source:'entry.162153185',campaign:'entry.146993512',adgroup:'entry.1293726606',ad:'entry.1937931488',keyword:'entry.1593868158',campaign_id:'entry.314695533',adgroup_id:'entry.2002607353',ad_id:'entry.136756036',placement:'entry.1242042818',idtype:'entry.524366642',clickid:'entry.161787212',clickdate:'entry.281333259',fbc:'entry.185361569',fbp:'entry.589562530',secs:'entry.1089221934',device:'entry.1626553945'};
+  // ad platforms
+  var WA_LABEL='AW-18085047456/MuPgCKXzyJ4cEKDZz69D', CALL_LABEL='AW-18085047456/FPXGCKj14cAdEKDZz69D', FORM_LABEL='AW-18085047456/Es0eCKX14cAdEKDZz69D';
+  var TIKTOK_ID='D7ILN63C77U3JKUGBG20';
+  var META_ID=''; // Meta pixel stays off until the Meta ads project sends its pixel ID
+
+  var t0=Date.now();
   function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
   function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
-  // where she came from: ad click IDs and UTM tags, kept 90 days
-  var q=new URLSearchParams(location.search), keys=['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term','fbclid','ttclid','ScCid'];
-  var now=Date.now(), saved=ls('mq_src'), got={}, any=false;
-  keys.forEach(function(k){var v=q.get(k);if(v){got[k]=v.slice(0,200);any=true}});
-  if(any){got.t=now;got.land=location.pathname;ls('mq_src',got);saved=got}
-  else if(!saved||now-saved.t>7776e6){saved={t:now,land:location.pathname,ref:(document.referrer||'direct').slice(0,120)};ls('mq_src',saved)}
-  // one short reference code per visit
-  var ref=ss('mq_ref'); if(!ref){ref=String(1000+Math.floor(Math.random()*9000));ss('mq_ref',ref)}
-  function srcLine(channel){
-    var s=saved||{}, parts=['رمز '+ref,'قناة '+channel,'صفحة '+LINE];
-    var src=s.utm_source||(s.gclid||s.gbraid||s.wbraid?'google':s.fbclid?'meta':s.ttclid?'tiktok':s.ScCid?'snapchat':(s.ref||'direct'));
-    parts.push('مصدر '+src+(s.utm_medium?'/'+s.utm_medium:'')+(s.utm_campaign?'/'+s.utm_campaign:''));
-    if(s.utm_term)parts.push('كلمة '+s.utm_term);
-    if(s.gclid)parts.push('gclid '+s.gclid); if(s.gbraid)parts.push('gbraid '+s.gbraid); if(s.wbraid)parts.push('wbraid '+s.wbraid);
-    return parts.join(' | ');
+
+  // 1) where she came from: the last ad click within 90 days wins
+  var q=new URLSearchParams(location.search);
+  var keys=['gclid','gbraid','wbraid','fbclid','ttclid','utm_source','utm_medium','utm_campaign','utm_id','utm_adgroup','utm_content','utm_term','mq_cid','mq_asid','mq_adid','mq_pl','tt_ag','tt_ad'];
+  var saved=ls('mq_src'), got={}, any=false;
+  keys.forEach(function(k){var v=q.get(k);if(v){got[k]=v.slice(0,250);any=true}});
+  if(any){got.t=t0;ls('mq_src',got);saved=got}
+  else if(!saved||!saved.t||t0-saved.t>7776e6){var rf='direct';try{if(document.referrer)rf=new URL(document.referrer).hostname}catch(e){}saved={t:t0,ref:rf.slice(0,80)};ls('mq_src',saved)}
+  var s=saved||{};
+  var idtype=s.gclid?'gclid':s.gbraid?'gbraid':s.wbraid?'wbraid':s.fbclid?'fbclid':s.ttclid?'ttclid':'';
+  var source=(s.utm_source||'').toLowerCase();
+  if(/^(instagram|ig|facebook|fb|meta)$/.test(source))source='meta';
+  if(!source)source=/^[gw]/.test(idtype)?'google':idtype==='fbclid'?'meta':idtype==='ttclid'?'tiktok':(s.ref||'direct');
+  // Meta and TikTok put the ad set / ad group name in utm_term; Google puts the keyword there
+  var social=source==='meta'||source==='tiktok';
+  var adgroup=s.utm_adgroup||(social?s.utm_term||'':''), keyword=social?'':s.utm_term||'';
+  var fbc=s.fbclid?'fb.1.'+s.t+'.'+s.fbclid:'';
+  function fbp(){var m=document.cookie.match(/(?:^|; )_fbp=([^;]+)/);return m?m[1]:''}
+
+  // 2) visit code: page letter + 5 digits, e.g. W48213. Same code for the whole visit.
+  var code=ss('mq_code');
+  if(!code||code.charAt(0)!==LETTER){code=LETTER+String(10000+Math.floor(Math.random()*90000));ss('mq_code',code)}
+
+  // 3) the WhatsApp opening sentence carries the code
+  var waText=WA_TEXT+' (رمز '+code+')';
+  var wa=document.getElementById('wa-'+LINE), call=document.getElementById('call-'+LINE);
+  wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(waText);
+
+  // 4) one row per action, sent in the background (no tap waits for it)
+  var last={};
+  function row(action){
+    if(last[action]&&Date.now()-last[action]<10000)return null; // a double tap is one row
+    last[action]=Date.now();
+    var r={code:code,page:LINE,action:action,source:source,campaign:s.utm_campaign||'',adgroup:adgroup,ad:s.utm_content||'',keyword:keyword,
+      campaign_id:s.mq_cid||s.utm_id||'',adgroup_id:s.mq_asid||s.tt_ag||'',ad_id:s.mq_adid||s.tt_ad||'',placement:s.mq_pl||'',fbc:fbc,fbp:fbp(),
+      idtype:idtype,clickid:idtype?s[idtype]:'',clickdate:s.t&&idtype?new Date(s.t).toISOString().slice(0,10):'',
+      secs:Math.round((Date.now()-t0)/1000),device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop'};
+    var b=new URLSearchParams(); Object.keys(T).forEach(function(k){if(r[k]!==''&&r[k]!=null)b.append(T[k],String(r[k]))});
+    try{ if(!(navigator.sendBeacon&&navigator.sendBeacon(TAP_URL,b))) fetch(TAP_URL,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(function(){}) }catch(e){}
+    return r;
   }
-  // WhatsApp message carries the code
-  var wa=document.getElementById('wa-'+LINE);
-  wa.href='https://wa.me/966500098821?text='+encodeURIComponent(WA_TEXT+' (رمز '+ref+')');
-  function ev(name,extra){ if(typeof gtag==='function') gtag('event',name,Object.assign({page_line:LINE,ref_code:ref},extra||{})); }
-  wa.addEventListener('click',function(){ ev('conversion',{send_to:WA_LABEL,value:1.0,currency:'SAR'}); ev('whatsapp_click'); });
-  document.getElementById('call-'+LINE).addEventListener('click',function(){ ev('call_click'); });
-  // callback form -> Google Form -> Google Sheet
+
+  // 5) the same events to Google, TikTok and Meta. No treatment words, no names, no phone numbers.
+  var EV={whatsapp:{gl:WA_LABEL,tt:'Contact',meta:'mq_whatsapp_tap'},call:{gl:CALL_LABEL,tt:'Contact',meta:'mq_call_tap'},form:{gl:FORM_LABEL,tt:'Lead',meta:'mq_form_lead'}};
+  function fire(action){
+    var e=EV[action], id=code+'-'+action;
+    if(typeof gtag==='function'&&e.gl) gtag('event','conversion',{send_to:e.gl,value:1.0,currency:'SAR',transaction_id:id});
+    if(window.ttq&&TIKTOK_ID) ttq.track(e.tt,{content_category:TTCODE,content_name:action},{event_id:id});
+    if(window.fbq&&META_ID){ fbq('trackCustom',e.meta,{line:LCODE},{eventID:id}); fbq('trackCustom','mq_contact',{line:LCODE},{eventID:id}); }
+  }
+  wa.addEventListener('click',function(){ if(row('whatsapp')) fire('whatsapp'); });
+  call.addEventListener('click',function(){ if(row('call')) fire('call'); });
+
+  // 6) TikTok (and Meta, once its ID arrives) load only after the page has finished showing
+  function later(fn){ if(document.readyState==='complete') setTimeout(fn,1500); else addEventListener('load',function(){setTimeout(fn,1500)}) }
+  later(function(){
+    if(TIKTOK_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TIKTOK_ID);ttq.page();ttq.track('ViewContent',{content_category:TTCODE},{event_id:code+'-view'})}(window,document,'ttq')}
+    if(META_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,META_ID);fbq('init',META_ID);fbq('track','PageView')}
+  });
+
+  // 7) callback form: name + phone to the callback sheet only; a row without them to the taps sheet
   var form=document.getElementById('leadForm'), err=document.getElementById('leadErr');
   form.line.value=LINE_AR;
   form.addEventListener('submit',function(e){
@@ -185,17 +234,13 @@ footer nav a{text-decoration:none}
     var m=raw.match(/^(?:\+?966|00966|0)?(5\d{8})$/);
     if(name.length<2){err.textContent='اكتبي اسمك لو سمحتي';form.name.focus();return}
     if(!m){err.textContent='اكتبي رقم جوال سعودي صحيح، مثل 05xxxxxxxx';form.phone.focus();return}
-    var phone='+966'+m[1], fd=new URLSearchParams();
-    fd.append(F.name,name); fd.append(F.phone,phone); fd.append(F.line,form.line.value); fd.append(F.src,srcLine('نموذج'));
+    var src=['رمز '+code,'قناة نموذج','صفحة '+LINE,'مصدر '+source+(s.utm_campaign?'/'+s.utm_campaign:'')+(adgroup?'/'+adgroup:'')+(s.utm_content?'/'+s.utm_content:'')].concat(keyword?['كلمة '+keyword]:[]).concat(idtype?[idtype+' '+s[idtype]]:[]).join(' | ');
+    var fd=new URLSearchParams(); fd.append(F.name,name); fd.append(F.phone,'+966'+m[1]); fd.append(F.line,form.line.value); fd.append(F.src,src);
     form.querySelector('button').disabled=true;
     fetch(FORM_URL,{method:'POST',mode:'no-cors',body:fd}).catch(function(){}).finally(function(){
       form.style.display='none'; document.getElementById('leadThanks').style.display='block';
     });
-    if(typeof gtag==='function'){
-      gtag('set','user_data',{phone_number:phone});
-      if(FORM_LABEL) gtag('event','conversion',{send_to:FORM_LABEL,value:1.0,currency:'SAR'});
-    }
-    ev('generate_lead',{method:'callback_form'});
+    if(row('form')) fire('form');
   });
 }
 </script>
