@@ -186,18 +186,21 @@ footer nav a{text-decoration:none}
 
   // 1) where she came from: the last ad click within 90 days wins
   var q=new URLSearchParams(location.search);
-  var keys=['gclid','gbraid','wbraid','fbclid','ttclid','utm_source','utm_medium','utm_campaign','utm_id','utm_adgroup','utm_content','utm_term','mq_cid','mq_asid','mq_adid','mq_pl','tt_ag','tt_ad'];
+  var keys=['gclid','gbraid','wbraid','fbclid','ttclid','utm_source','utm_medium','utm_campaign','utm_id','utm_adgroup','utm_content','utm_term','mq_cid','mq_asid','mq_adid','mq_pl','tt_ag','tt_ad','src','ad','ScCid'];
   var saved=ls('mq_src'), got={}, any=false;
   keys.forEach(function(k){var v=q.get(k);if(v){got[k]=v.slice(0,250);any=true}});
   if(any){got.t=t0;ls('mq_src',got);saved=got}
   else if(!saved||!saved.t||t0-saved.t>7776e6){var rf='direct';try{if(document.referrer)rf=new URL(document.referrer).hostname}catch(e){}saved={t:t0,ref:rf.slice(0,80)};ls('mq_src',saved)}
   var s=saved||{};
-  var idtype=s.gclid?'gclid':s.gbraid?'gbraid':s.wbraid?'wbraid':s.fbclid?'fbclid':s.ttclid?'ttclid':'';
-  var source=(s.utm_source||'').toLowerCase();
+  var idtype=s.gclid?'gclid':s.gbraid?'gbraid':s.wbraid?'wbraid':s.fbclid?'fbclid':s.ttclid?'ttclid':s.ScCid?'ScCid':'';
+  var source=(s.utm_source||s.src||'').toLowerCase();
+  if(/^(snap|sc)$/.test(source))source='snapchat';
+  // short ad links (?src=google&ad=17w): 17 is the campaign, 17w the ad
+  var adLabel=s.utm_content||s.ad||'', camp=s.utm_campaign||((s.ad||'').match(/^(\d+)[a-z]+$/i)||[])[1]||'';
   if(/^(instagram|ig|facebook|fb|meta)$/.test(source))source='meta';
-  if(!source)source=/^[gw]/.test(idtype)?'google':idtype==='fbclid'?'meta':idtype==='ttclid'?'tiktok':(s.ref||'direct');
+  if(!source)source=/^[gw]/.test(idtype)?'google':idtype==='fbclid'?'meta':idtype==='ttclid'?'tiktok':idtype==='ScCid'?'snapchat':(s.ref||'direct');
   // Meta and TikTok put the ad set / ad group name in utm_term; Google puts the keyword there
-  var social=source==='meta'||source==='tiktok';
+  var social=source==='meta'||source==='tiktok'||source==='snapchat';
   var adgroup=s.utm_adgroup||(social?s.utm_term||'':''), keyword=social?'':s.utm_term||'';
   var fbc=s.fbclid?'fb.1.'+s.t+'.'+s.fbclid:'';
   function fbp(){var m=document.cookie.match(/(?:^|; )_fbp=([^;]+)/);return m?m[1]:''}
@@ -216,7 +219,7 @@ footer nav a{text-decoration:none}
   function row(action){
     if(last[action]&&Date.now()-last[action]<10000)return null; // a double tap is one row
     last[action]=Date.now();
-    var r={code:code,page:LINE,action:action,source:source,campaign:s.utm_campaign||'',adgroup:adgroup,ad:s.utm_content||'',keyword:keyword,
+    var r={code:code,page:LINE,action:action,source:source,campaign:camp,adgroup:adgroup,ad:adLabel,keyword:keyword,
       campaign_id:s.mq_cid||s.utm_id||'',adgroup_id:s.mq_asid||s.tt_ag||'',ad_id:s.mq_adid||s.tt_ad||'',placement:s.mq_pl||'',fbc:fbc,fbp:fbp(),
       idtype:idtype,clickid:idtype?s[idtype]:'',clickdate:s.t&&idtype?new Date(s.t).toISOString().slice(0,10):'',
       secs:Math.round((Date.now()-t0)/1000),device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop'};
@@ -252,7 +255,7 @@ footer nav a{text-decoration:none}
     var m=raw.match(/^(?:\+?966|00966|0)?(5\d{8})$/);
     if(name.length<2){err.textContent='اكتبي اسمك لو سمحتي';form.name.focus();return}
     if(!m){err.textContent='اكتبي رقم جوال سعودي صحيح، مثل 05xxxxxxxx';form.phone.focus();return}
-    var src=['رمز '+code,'قناة نموذج','صفحة '+LINE,'مصدر '+source+(s.utm_campaign?'/'+s.utm_campaign:'')+(adgroup?'/'+adgroup:'')+(s.utm_content?'/'+s.utm_content:'')].concat(keyword?['كلمة '+keyword]:[]).concat(idtype?[idtype+' '+s[idtype]]:[]).join(' | ');
+    var src=['رمز '+code,'قناة نموذج','صفحة '+LINE,'مصدر '+source+(camp?'/'+camp:'')+(adgroup?'/'+adgroup:'')+(adLabel?'/'+adLabel:'')].concat(keyword?['كلمة '+keyword]:[]).concat(idtype?[idtype+' '+s[idtype]]:[]).join(' | ');
     var fd=new URLSearchParams(); fd.append(F.name,name); fd.append(F.phone,'+966'+m[1]); fd.append(F.line,form.line.value); fd.append(F.src,src);
     form.querySelector('button').disabled=true;
     fetch(FORM_URL,{method:'POST',mode:'no-cors',body:fd}).catch(function(){}).finally(function(){
