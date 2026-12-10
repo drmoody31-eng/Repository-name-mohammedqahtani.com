@@ -1615,6 +1615,11 @@ align-items: start;
 .partner-mark { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.55), transparent 60%), linear-gradient(145deg, var(--accent), var(--ink, #070a0e)); box-shadow: 0 30px 80px rgba(0,0,0,.18); max-width: 300px; width: 100%; justify-self: center; }
 .partner-mark span { font-family: var(--font-en); font-weight: 600; font-size: clamp(36px, 4.6vw, 64px); letter-spacing: .08em; color: #fff; }
 @media (max-width: 860px) { .partner-inner { grid-template-columns: 1fr; } .partner-mark { display: none; } }
+/* face links band (2026-12-10) */
+.face-band .face-inner { grid-template-columns: 1fr; }
+.face-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.face-links li a { display: inline-block; padding: 10px 18px; border: 1px solid var(--line-light, rgba(7,10,14,.14)); border-radius: 999px; font-size: 16px; color: var(--ink, #070a0e); background: #fff; text-decoration: none; transition: border-color .25s, color .25s; }
+.face-links li a:hover { border-color: var(--accent); color: var(--accent); }
 
 .desktop-nav.nav-tight { gap: 12px; }
 .desktop-nav.nav-tight a { white-space: nowrap; }
@@ -2126,6 +2131,23 @@ aria-hidden="true">
 </div>
 </section>
 
+
+<section class="partner-band face-band" id="face" aria-labelledby="face-title">
+  <div class="partner-inner face-inner" data-reveal>
+    <div class="partner-copy">
+      <p class="partner-kicker"><span class="lang-ar">التجميل</span><span class="lang-en">Aesthetics</span></p>
+      <h2 class="partner-title" id="face-title"><span class="lang-ar">الوجه والبشرة</span><span class="lang-en">Face and skin</span></h2>
+      <ul class="face-links">
+        <li><a href="/aesthetics/lift/"><span class="lang-ar">وجهي تغيّر بعد نزول الوزن</span><span class="lang-en">My face changed after weight loss</span></a></li>
+        <li><a href="/aesthetics/wrinkles/"><span class="lang-ar">تجاعيد الجبهة وحول العين</span><span class="lang-en">Forehead and eye wrinkles</span></a></li>
+        <li><a href="/aesthetics/glow/"><span class="lang-ar">بشرة باهتة</span><span class="lang-en">Dull skin</span></a></li>
+        <li><a href="/aesthetics/pigmentation-acne-scars/"><span class="lang-ar">الكلف وآثار حب الشباب</span><span class="lang-en">Melasma and acne scars</span></a></li>
+        <li><a href="/aesthetics/regenerative-aesthetics/"><span class="lang-ar">محفزات الكولاجين</span><span class="lang-en">Collagen stimulators</span></a></li>
+        <li><a href="/aesthetics/sculptra-vs-radiesse/"><span class="lang-ar">أي محفز كولاجين أختار؟</span><span class="lang-en">Which collagen stimulator should I choose?</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <section class="section results-section theme-light" id="results" aria-labelledby="results-title">
 <div class="results-head">
