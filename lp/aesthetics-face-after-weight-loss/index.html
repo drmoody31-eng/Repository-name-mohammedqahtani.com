@@ -209,6 +209,67 @@ footer a{color:var(--text-muted)}
   احجزي موعدك عبر واتساب
 </a>
 
+<script>
+{
+  // visit code + taps log, same mechanism as /aesthetics/lift/ (letter F for this page)
+  var LINE='lp-face-after-weight-loss', LETTER='F';
+  var PHONE='966500098821';
+  // taps sheet "نقرات صفحات التجميل": one row per WhatsApp tap. No names, no phone numbers.
+  var TAP_URL='https://docs.google.com/forms/d/e/1FAIpQLSd2X29DXk5GUTEtzT_tdt8cv6VVHUsd8LHYw8nYaCdtVscxkA/formResponse';
+  var T={code:'entry.71998900',page:'entry.2120169931',action:'entry.1772911543',source:'entry.162153185',campaign:'entry.146993512',adgroup:'entry.1293726606',ad:'entry.1937931488',keyword:'entry.1593868158',campaign_id:'entry.314695533',adgroup_id:'entry.2002607353',ad_id:'entry.136756036',placement:'entry.1242042818',idtype:'entry.524366642',clickid:'entry.161787212',clickdate:'entry.281333259',fbc:'entry.185361569',fbp:'entry.589562530',secs:'entry.1089221934',device:'entry.1626553945'};
+
+  var t0=Date.now();
+  function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+
+  // 1) where she came from: the last ad click within 90 days wins
+  var q=new URLSearchParams(location.search);
+  var keys=['gclid','gbraid','wbraid','fbclid','ttclid','utm_source','utm_medium','utm_campaign','utm_id','utm_adgroup','utm_content','utm_term','mq_cid','mq_asid','mq_adid','mq_pl','tt_ag','tt_ad','src','ad','ScCid'];
+  var saved=ls('mq_src'), got={}, any=false;
+  keys.forEach(function(k){var v=q.get(k);if(v){got[k]=v.slice(0,250);any=true}});
+  if(any){got.t=t0;ls('mq_src',got);saved=got}
+  else if(!saved||!saved.t||t0-saved.t>7776e6){var rf='direct';try{if(document.referrer)rf=new URL(document.referrer).hostname}catch(e){}saved={t:t0,ref:rf.slice(0,80)};ls('mq_src',saved)}
+  var s=saved||{};
+  var idtype=s.gclid?'gclid':s.gbraid?'gbraid':s.wbraid?'wbraid':s.fbclid?'fbclid':s.ttclid?'ttclid':s.ScCid?'ScCid':'';
+  var source=(s.utm_source||s.src||'').toLowerCase();
+  if(/^(snap|sc)$/.test(source))source='snapchat';
+  var adLabel=s.utm_content||s.ad||'', camp=s.utm_campaign||((s.ad||'').match(/^(\d+)[a-z]+$/i)||[])[1]||'';
+  if(/^(instagram|ig|facebook|fb|meta)$/.test(source))source='meta';
+  if(!source)source=/^[gw]/.test(idtype)?'google':idtype==='fbclid'?'meta':idtype==='ttclid'?'tiktok':idtype==='ScCid'?'snapchat':(s.ref||'direct');
+  var social=source==='meta'||source==='tiktok'||source==='snapchat';
+  var adgroup=s.utm_adgroup||(social?s.utm_term||'':''), keyword=social?'':s.utm_term||'';
+  var fbc=s.fbclid?'fb.1.'+s.t+'.'+s.fbclid:'';
+  function fbp(){var m=document.cookie.match(/(?:^|; )_fbp=([^;]+)/);return m?m[1]:''}
+
+  // 2) visit code: page letter + 5 digits, e.g. F48213. Same code for the whole visit.
+  var code=ss('mq_code');
+  if(!code||code.charAt(0)!==LETTER){code=LETTER+String(10000+Math.floor(Math.random()*90000));ss('mq_code',code)}
+
+  // 3) every WhatsApp link keeps its own opening sentence and gets the code at the end
+  var was=document.querySelectorAll('a[href*="wa.me"]');
+  for(var i=0;i<was.length;i++){
+    try{
+      var u=new URL(was[i].href), txt=u.searchParams.get('text')||'';
+      if(txt.indexOf('(رمز ')===-1) was[i].href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt+' (رمز '+code+')');
+    }catch(e){}
+  }
+
+  // 4) one row per WhatsApp tap, sent in the background (no tap waits for it)
+  var last={};
+  function row(action){
+    if(last[action]&&Date.now()-last[action]<10000)return null; // a double tap is one row
+    last[action]=Date.now();
+    var r={code:code,page:LINE,action:action,source:source,campaign:camp,adgroup:adgroup,ad:adLabel,keyword:keyword,
+      campaign_id:s.mq_cid||s.utm_id||'',adgroup_id:s.mq_asid||s.tt_ag||'',ad_id:s.mq_adid||s.tt_ad||'',placement:s.mq_pl||'',fbc:fbc,fbp:fbp(),
+      idtype:idtype,clickid:idtype?s[idtype]:'',clickdate:s.t&&idtype?new Date(s.t).toISOString().slice(0,10):'',
+      secs:Math.round((Date.now()-t0)/1000),device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop'};
+    var b=new URLSearchParams(); Object.keys(T).forEach(function(k){if(r[k]!==''&&r[k]!=null)b.append(T[k],String(r[k]))});
+    try{ if(!(navigator.sendBeacon&&navigator.sendBeacon(TAP_URL,b))) fetch(TAP_URL,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(function(){}) }catch(e){}
+    return r;
+  }
+  for(var j=0;j<was.length;j++) was[j].addEventListener('click',function(){ row('whatsapp'); });
+}
+</script>
 <script>(function(){
   var q=new URLSearchParams(location.search), ad=(q.get('ad')||'').trim(); if(!ad) return;
   var m=ad.match(/^(\d+)([a-zA-Z]+)$/), c='[AD-'+(m?m[1]+'-'+m[2].toUpperCase():ad.toUpperCase())+']';
