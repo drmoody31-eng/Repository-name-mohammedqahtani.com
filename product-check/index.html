@@ -566,7 +566,10 @@ var HAIR = {
     { n: "Vatika Coconut Hair Oil", c: "oil", f: ["heavy", "frag"] },
     { n: "Castor Oil", c: "oil", f: ["heavy"], ar: "زيت الخروع" },
     { n: "Mielle Rosemary Mint Scalp Oil", c: "oil", f: ["heavy", "frag"] },
-    { n: "Moroccanoil Treatment", c: "serum", f: ["sil", "light", "frag"] }
+    { n: "Moroccanoil Treatment", c: "serum", f: ["sil", "light", "frag"] },
+    /* OUT OF STOCK 12 Dec 2026 on One Med: moved here from PHARM.hair so scans still rate it but routines do not pick it.
+       Restore when back: put ["Seboradin Forte Shampoo", "shampoo", "frag", "om", 15121205] back as the first PHARM.hair line and delete this line. */
+    { n: "Seboradin Forte Shampoo", c: "shampoo", f: ["frag"] }
   ],
   rules: [
     ["wash", "ss", oily, 10, "s", "ينظف الدهون بقوة، وهذا اللي تحتاجه فروتك الدهنية"],
@@ -990,7 +993,6 @@ var PHARM = {
   },
   /* name, category, flags, store, product reference on that store */
   hair: [
-    ["Seboradin Forte Shampoo", "shampoo", "frag", "om", 15121205],
     ["ACM Novophane Energizing Shampoo", "shampoo", "mild", "om", 2001290223],
     ["ACM Novophane DS Anti-Dandruff Shampoo", "shampoo", "ad,mild", "om", 1267140077],
     ["ACM Novophane K Shampoo", "shampoo", "ad,sal", "om", 1091986152],
