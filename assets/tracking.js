@@ -51,14 +51,18 @@
 })();
 
 /*
- * Ad code on WhatsApp messages, site-wide.
- * A visit with ?ad=6a adds " [AD-6-A]" to the prefilled WhatsApp message on
- * every WhatsApp link that does not already carry a code, on the landing
- * page and on every page visited after it, so leads can be matched to
- * their campaign.
+ * One lead tag on WhatsApp messages, site-wide.
+ * A visit that arrives with ?ad=6a carries " [AD-6-A]" at the end of the
+ * prefilled WhatsApp message: on every WhatsApp link of the landing page and
+ * of every page opened after it in the same visit, on links that a page
+ * builds or rewrites later (tagged at the moment they are tapped), and in
+ * the booking form's message (it reads window.mqAdTag). The four ad pages
+ * that do not load this file (lift, glow, wrinkles, pigmentation) build the
+ * same tag in their own script and share the same sessionStorage key.
  */
 (function () {
   var ad = '', ok = /^[0-9a-zA-Z-]{1,12}$/;
+  window.mqAdTag = '';
   try { ad = (new URLSearchParams(location.search).get('ad') || '').trim(); } catch (e) {}
   // Remember the code for the rest of the visit, so it survives the click
   // from the landing page to the consultation page.
@@ -69,20 +73,28 @@
   if (!ok.test(ad)) return;
   var m = ad.match(/^(\d+)([a-zA-Z]+)$/);
   var code = '[AD-' + (m ? m[1] + '-' + m[2].toUpperCase() : ad.toUpperCase()) + ']';
+  window.mqAdTag = code;
+  var SEL = 'a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]';
+  function tagLink(a) {
+    try {
+      var u = new URL(a.href);
+      var t = u.searchParams.get('text') || '';
+      if (t.indexOf('[AD-') !== -1) return;
+      var parts = [];
+      u.searchParams.forEach(function (v, k) { if (k !== 'text') parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); });
+      parts.push('text=' + encodeURIComponent((t ? t + ' ' : '') + code));
+      a.href = u.origin + u.pathname + '?' + parts.join('&');
+    } catch (e) {}
+  }
   function tag() {
-    var links = document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]');
-    for (var i = 0; i < links.length; i++) {
-      try {
-        var u = new URL(links[i].href);
-        var t = u.searchParams.get('text') || '';
-        if (t.indexOf('[AD-') !== -1) continue;
-        var parts = [];
-        u.searchParams.forEach(function (v, k) { if (k !== 'text') parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); });
-        parts.push('text=' + encodeURIComponent((t ? t + ' ' : '') + code));
-        links[i].href = u.origin + u.pathname + '?' + parts.join('&');
-      } catch (e) {}
-    }
+    var links = document.querySelectorAll(SEL);
+    for (var i = 0; i < links.length; i++) tagLink(links[i]);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tag); else tag();
   window.addEventListener('load', tag);
+  // A link built or rewritten after the page loaded gets the tag when it is tapped.
+  window.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if (a) tagLink(a);
+  }, true);
 })();

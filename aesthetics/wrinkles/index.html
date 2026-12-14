@@ -209,8 +209,12 @@ footer nav a{text-decoration:none}
   var code=ss('mq_code');
   if(!code||code.charAt(0)!==LETTER){code=LETTER+String(10000+Math.floor(Math.random()*90000));ss('mq_code',code)}
 
-  // 3) the WhatsApp opening sentence carries the code
-  var waText=WA_TEXT+' (رمز '+code+')';
+  // 3) the WhatsApp opening sentence carries the visit code, then the ad tag of this visit:
+  //    the same [AD-17-W] form and the same sessionStorage key as /assets/tracking.js uses on every other page
+  var adq=(q.get('ad')||'').trim(), adok=/^[0-9a-zA-Z-]{1,12}$/;
+  if(adok.test(adq))ss('mq_ad',adq); else adq=ss('mq_ad')||'';
+  var adm=adq.match(/^(\d+)([a-zA-Z]+)$/), adTag=adok.test(adq)?' [AD-'+(adm?adm[1]+'-'+adm[2].toUpperCase():adq.toUpperCase())+']':'';
+  var waText=WA_TEXT+' (رمز '+code+')'+adTag;
   var wa=document.getElementById('wa-'+LINE), call=document.getElementById('call-'+LINE);
   wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(waText);
 
