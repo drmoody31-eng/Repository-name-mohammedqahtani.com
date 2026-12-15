@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- Google tag (gtag.js) - Google Ads -->
+<!-- Google tag (gtag.js) - Google Ads + Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18085047456"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18085047456');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18085047456');gtag('config','G-BHWK9615C8');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>علاج التجاعيد وخطوط التعبير في الرياض | د. محمد القحطاني</title>
@@ -162,6 +162,7 @@ footer nav a{text-decoration:none}
   var WA_LABEL='AW-18085047456/MuPgCKXzyJ4cEKDZz69D', CALL_LABEL='AW-18085047456/FPXGCKj14cAdEKDZz69D', FORM_LABEL='AW-18085047456/Es0eCKX14cAdEKDZz69D';
   var TIKTOK_ID='D7ILN63C77U3JKUGBG20';
   var META_ID=''; // Meta pixel stays off until the Meta ads project sends its pixel ID
+  var SNAP_ID=''; // Snapchat pixel stays off until its pixel ID is added here
 
   // TikTok guard: never send a phone number or email to TikTok, even while its automatic matching is on in Events Manager
   if(TIKTOK_ID&&!window.mqNative){
@@ -238,6 +239,7 @@ footer nav a{text-decoration:none}
     var e=EV[action], id=code+'-'+action;
     if(typeof gtag==='function'&&e.gl) gtag('event','conversion',{send_to:e.gl,value:1.0,currency:'SAR',transaction_id:id});
     if(window.ttq&&TIKTOK_ID) ttq.track(e.tt,{content_category:TTCODE,content_name:action},{event_id:id});
+    if(window.snaptr&&SNAP_ID) snaptr('track',action==='form'?'SIGN_UP':'CUSTOM_EVENT_1',{client_dedup_id:id});
     if(window.fbq&&META_ID){ fbq('trackCustom',e.meta,{line:LCODE},{eventID:id}); fbq('trackCustom','mq_contact',{line:LCODE},{eventID:id}); }
   }
   wa.addEventListener('click',function(){ if(row('whatsapp')) fire('whatsapp'); });
@@ -247,6 +249,7 @@ footer nav a{text-decoration:none}
   function later(fn){ if(document.readyState==='complete') setTimeout(fn,1500); else addEventListener('load',function(){setTimeout(fn,1500)}) }
   later(function(){
     if(TIKTOK_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TIKTOK_ID);ttq.page();ttq.track('ViewContent',{content_category:TTCODE},{event_id:code+'-view'})}(window,document,'ttq')}
+    if(SNAP_ID){(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var s='script',r=t.createElement(s);r.async=!0;r.src=n;var u=t.getElementsByTagName(s)[0];u.parentNode.insertBefore(r,u);})(window,document,'https://sc-static.net/scevent.min.js');snaptr('init',SNAP_ID,{});snaptr('track','PAGE_VIEW');}
     if(META_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,META_ID);fbq('init',META_ID);fbq('track','PageView')}
   });
 
