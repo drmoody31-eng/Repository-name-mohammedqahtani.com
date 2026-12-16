@@ -1364,7 +1364,7 @@ function submitConsult(e) {
   msg += 'Phone: ' + phone;
   if (issue) msg += '\nDetails: ' + issue;
   /* same ad tag as every WhatsApp button on the site (set by /assets/tracking.js) */
-  if (window.mqAdTag) msg += '\n' + window.mqAdTag;
+  if (window.mqAdTag || window.mqWebTag) msg += '\n' + (window.mqAdTag || window.mqWebTag);
   const url = 'https://wa.me/966500098821?text=' + encodeURIComponent(msg);
   window.open(url, '_blank');
   return false;

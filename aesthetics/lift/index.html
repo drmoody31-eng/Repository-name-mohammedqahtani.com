@@ -224,6 +224,8 @@ footer nav a{text-decoration:none}
   var adq=(q.get('ad')||'').trim(), adok=/^[0-9a-zA-Z-]{1,12}$/;
   if(adok.test(adq))ss('mq_ad',adq); else adq=ss('mq_ad')||'';
   var adm=adq.match(/^(\d+)([a-zA-Z]+)$/), adTag=adok.test(adq)?' [AD-'+(adm?adm[1]+'-'+adm[2].toUpperCase():adq.toUpperCase())+']':'';
+  // no ad code: a page code instead, same form as /assets/tracking.js: [WEB-glow], or [WEB-home>glow] when the visit came in on another page
+  if(!adTag){var ent=ss('mq_entry');if(!ent){ent=LINE;ss('mq_entry',LINE)}adTag=' [WEB-'+(ent!==LINE?ent+'>':'')+LINE+']'}
   var waText=WA_TEXT+' (رمز '+code+')'+adTag;
   var wa=document.getElementById('wa-'+LINE), call=document.getElementById('call-'+LINE);
   wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(waText);
