@@ -258,7 +258,7 @@ footer nav a{text-decoration:none}
     if(typeof gtag==='function'&&e.gl) gtag('event','conversion',{send_to:e.gl,value:1.0,currency:'SAR',transaction_id:id});
     if(window.ttq&&TIKTOK_ID) ttq.track(e.tt,{content_category:TTCODE,content_name:action},{event_id:id});
     if(window.snaptr&&SNAP_ID) snaptr('track',action==='form'?'SIGN_UP':'CUSTOM_EVENT_1',{client_dedup_id:id});
-    if(window.fbq&&META_ID){ fbq('trackCustom',e.meta,{line:LCODE},{eventID:id}); fbq('trackCustom','mq_contact',{line:LCODE},{eventID:id}); }
+    if(window.fbq&&META_ID){ fbq('trackCustom',e.meta,{line:LCODE},{eventID:id}); fbq('trackCustom','mq_contact',{line:LCODE},{eventID:id}); if(action==='whatsapp') fbq('track','Contact',{content_category:LCODE},{eventID:id+'-contact'}); }
   }
   wa.addEventListener('click',function(){ if(row('whatsapp')) fire('whatsapp'); });
   waIn.forEach(function(a){a.addEventListener('click',function(){ if(row('whatsapp')) fire('whatsapp'); })});

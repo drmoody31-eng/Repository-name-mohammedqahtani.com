@@ -1,7 +1,8 @@
 /*
  * Ad pixels for the hair landing pages under /lp/ (same IDs and event names
  * as the ten aesthetics ad pages): TikTok, Snapchat and Meta page view, and a
- * contact event when a WhatsApp or call button is tapped. Loads after the page
+ * contact event when a WhatsApp or call button is tapped (Meta also gets its
+ * standard Contact event on each WhatsApp tap). Loads after the page
  * has finished showing. No treatment words, names or phone numbers are sent.
  * Google tag and the WhatsApp tags stay in /assets/tracking.js.
  */
@@ -29,7 +30,7 @@
     try {
       if (window.ttq) ttq.track('Contact', {content_category: LINE, content_name: action}, {event_id: id});
       if (window.snaptr) snaptr('track', 'CUSTOM_EVENT_1', {client_dedup_id: id});
-      if (window.fbq) { fbq('trackCustom', action === 'call' ? 'mq_call_tap' : 'mq_whatsapp_tap', {line: LINE}, {eventID: id}); fbq('trackCustom', 'mq_contact', {line: LINE}, {eventID: id}); }
+      if (window.fbq) { fbq('trackCustom', action === 'call' ? 'mq_call_tap' : 'mq_whatsapp_tap', {line: LINE}, {eventID: id}); fbq('trackCustom', 'mq_contact', {line: LINE}, {eventID: id}); if (action === 'whatsapp') fbq('track', 'Contact', {content_category: LINE}, {eventID: id + '-contact'}); }
     } catch (e) {}
   }, true);
 })();
