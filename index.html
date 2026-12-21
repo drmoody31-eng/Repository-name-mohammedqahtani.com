@@ -635,6 +635,9 @@ justify-content: space-between;
 border-inline-start: 1px solid var(--line-dark);
 }
 .proof-item:first-child { border-inline-start: 0; }
+[data-count] { position: relative; }
+[data-count][data-show] { -webkit-text-fill-color: transparent; }
+[data-count][data-show]::after { content: attr(data-show); content: attr(data-show) / ""; position: absolute; inset: 0; text-align: center; -webkit-text-fill-color: currentColor; }
 .proof-number {
 font-family: var(--font-en);
 font-size: clamp(38px, 4.4vw, 68px);
@@ -2730,7 +2733,7 @@ observer.unobserve(entry.target);
 }, { threshold: .13, rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
 
-// Count statistics only when the proof strip enters the viewport.
+// Count statistics when the proof strip enters the viewport. The real number stays in the text; only the drawn figure counts up.
 const counters = [...document.querySelectorAll('[data-count]')];
 const animateCounter = (el) => {
 const target = Number(el.dataset.count);
@@ -2738,10 +2741,10 @@ const decimals = Number(el.dataset.decimals || 0);
 const start = performance.now();
 const duration = 1450;
 const step = (now) => {
-const t = Math.min(1, (now - start) / duration);
+const t = Math.max(0, Math.min(1, (now - start) / duration));
 const eased = 1 - Math.pow(1 - t, 4);
-el.textContent = (target * eased).toFixed(decimals);
-if (t < 1) requestAnimationFrame(step);
+if (t < 1) { el.dataset.show = (target * eased).toFixed(decimals); requestAnimationFrame(step); }
+else delete el.dataset.show;
 };
 requestAnimationFrame(step);
 };
