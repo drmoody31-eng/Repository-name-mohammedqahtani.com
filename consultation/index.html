@@ -1274,6 +1274,11 @@ body.show-en { direction: ltr !important; text-align: start; }
       if (el.children.length) return; var t = el.textContent.trim();
       for (var i = 0; i < SWAP.length; i++) if (t.indexOf(SWAP[i][0]) === 0) { el.textContent = SWAP[i][1]; break; }
     });
+    /* the credentials line names hair medicine; on a skin consultation it names aesthetics */
+    document.querySelectorAll('.ar-only, .en-only').forEach(function (el) {
+      for (var i = 0; i < el.childNodes.length; i++) { var n = el.childNodes[i];
+        if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('في طب الشعر', 'في التجميل').replace('in hair medicine', 'in aesthetic medicine'); }
+    });
     base = base ? base.replace('عن تساقط الشعر', 'عن التجميل (محفزات الكولاجين / البوتوكس)')
                 : 'مرحبًا، أتواصل معكم عن طريق الموقع الإلكتروني للدكتور، وأرغب في استشارة تجميل.';
   }

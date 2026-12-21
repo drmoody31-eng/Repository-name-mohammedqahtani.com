@@ -1262,6 +1262,12 @@ transition: opacity .8s ease, transform .9s var(--ease);
 [data-reveal-delay="2"] { transition-delay: .16s; }
 [data-reveal-delay="2"] { transition-delay: .24s; }
 
+/* laptop widths: keep the booking button inside the header */
+@media (min-width: 981px) and (max-width: 1400px) {
+.desktop-nav { gap: 16px; }
+.brand-role { display: none; }
+}
+
 @media (max-width: 1180px) {
 :root { --page-pad: clamp(22px, 4vw, 52px); }
 .desktop-nav { gap: 18px; font-size: 12px; }
