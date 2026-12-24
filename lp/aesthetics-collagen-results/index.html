@@ -107,6 +107,10 @@ footer a{color:var(--text-muted)}
 .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .more a{font-size:14.5px;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);border-radius:30px;padding:7px 14px;background:#fff}
 @media (max-width:820px){.links{grid-template-columns:minmax(0,1fr)}}
+.yt{position:relative;display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:16px;overflow:hidden;background:#000}
+.yt img,.yt iframe{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;border:0;object-fit:cover}
+.yt .play{position:absolute;top:50%;left:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff}
+.yt .play::after{content:"";position:absolute;top:50%;left:50%;margin:-14px 0 0 -8px;border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #fff}
 </style>
 </head>
 <body>
@@ -131,6 +135,13 @@ footer a{color:var(--text-muted)}
         <div class="note">نرد عليك في أوقات عمل العيادة</div>
       </div>
       <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GVtRnJvCXXPmEsQJT4byZBUECj/hf_20261111_064505_58beb58b-1a03-4fad-bfb7-c7d4b2aa19d2_min.webp" alt="سيدة مبتسمة وبشرتها مشدودة ومشرقة" width="1200" height="900" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>متى نبدأ محفزات الكولاجين مع نزول الوزن؟</h2>
+      <a class="yt" id="collagenVideo" href="https://www.youtube.com/shorts/lHhKLbLaRKs" target="_blank" rel="noopener" aria-label="تشغيل الفيديو: متى نبدأ محفزات الكولاجين مع نزول الوزن؟"><img src="https://i.ytimg.com/vi/lHhKLbLaRKs/oardefault.jpg" alt="د. محمد القحطاني يشرح متى نبدأ محفزات الكولاجين مع نزول الوزن" width="1080" height="1920" loading="lazy"><span class="play" aria-hidden="true"></span></a>
     </div>
   </section>
 
@@ -207,6 +218,20 @@ footer a{color:var(--text-muted)}
   var m=ad.match(/^(\d+)([a-zA-Z]+)$/), c='[AD-'+(m?m[1]+'-'+m[2].toUpperCase():ad.toUpperCase())+']';
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
     var parts=a.href.split('?text='); a.href=parts[0]+'?text='+encodeURIComponent(decodeURIComponent(parts[1]||'')+' '+c);
+  });
+})();</script>
+<script>(function(){
+  var a=document.getElementById('collagenVideo'); if(!a) return;
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/lHhKLbLaRKs?autoplay=1&rel=0&playsinline=1';
+    f.title='متى نبدأ محفزات الكولاجين مع نزول الوزن؟';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.allowFullscreen=true;
+    var d=document.createElement('div'); d.className='yt'; d.appendChild(f);
+    a.parentNode.replaceChild(d,a);
   });
 })();</script>
 </body>
