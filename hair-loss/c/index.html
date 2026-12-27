@@ -145,7 +145,7 @@ summary::after,ol.steps li::before{color:var(--deep)}
 .shot{position:relative;overflow:hidden;aspect-ratio:3/4;background:#2A2724}
 .shot img{position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
 /* the woman's after picture has a glove at its left edge: held to the right, the left 14% falls outside the frame */
-.woman .aft img{object-position:100% 35%}
+.woman .aft img{object-position:100% 35%;transform:scale(1.04);transform-origin:100% 35%}
 /* the man's pictures end in a grey privacy strip: held to the top and slightly enlarged, the strip falls outside the frame */
 .man .shot{aspect-ratio:4/3}
 .man .shot img{object-position:center top;transform-origin:top center}
