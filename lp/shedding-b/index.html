@@ -105,10 +105,12 @@ footer a{color:var(--text-muted)}
 
 /* before-and-after card */
 .ba{margin:0 auto;width:100%;max-width:540px}
-.ba-pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;overflow:hidden;border-radius:20px;background:var(--accent);
+.ba-pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;overflow:hidden;border-radius:16px;background:var(--accent);
   box-shadow:0 0 0 1px rgba(201,169,110,.6),0 26px 60px rgba(0,0,0,.5)}
 .ba-shot{position:relative;overflow:hidden;aspect-ratio:3/4;background:#2A2724}
 .ba-shot img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+/* after picture: right-aligned, tiny extra zoom from the right edge, so the blue glove on its left stays outside the frame */
+.ba-after img{object-position:100% 35%;transform:scale(1.03);transform-origin:100% 35%}
 .ba-tag{position:absolute;top:12px;inset-inline-start:12px;padding:5px 15px;border-radius:999px;font-size:15px;font-weight:700;line-height:1.5;background:rgba(21,21,21,.86);color:#FAFAF7}
 .ba-after .ba-tag{inset-inline-start:auto;inset-inline-end:12px;background:var(--accent);color:#151515}
 .ba-go{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;background:#151515;border:1.5px solid var(--accent);color:var(--accent)}
@@ -118,7 +120,18 @@ footer a{color:var(--text-muted)}
 .ba figcaption b{display:block;color:#fff;font-size:18px;line-height:1.5}
 .ba-cap{display:block;border-inline-start:2px solid var(--accent);padding-inline-start:12px}
 .ba-note{display:block;margin-top:12px;font-size:13.5px;color:#BDB5A8}
-@media (max-width:560px){.ba{width:calc(100% + 16px);margin-inline:-8px}.ba figcaption{padding-inline:8px}}
+@media (max-width:600px){main .btn{width:100%;min-height:56px}}
+
+/* one corner radius for cards and pictures, pills for buttons */
+.two img,.doc img,.step{border-radius:16px}
+.check li::before{background:var(--accent-deep)}
+
+/* fixed WhatsApp bar: solid bar, green pill inside */
+@media (max-width:820px){
+  .sticky-wa{isolation:isolate;background:#FAFAF7;border-top:1px solid #DACDB4;box-shadow:none;line-height:1.4;padding:24px 28px calc(24px + env(safe-area-inset-bottom))}
+  .sticky-wa::before{content:"";position:absolute;z-index:-1;inset:10px 16px calc(10px + env(safe-area-inset-bottom));border-radius:999px;background:var(--whatsapp)}
+  footer{padding-bottom:104px}
+}
 
 /* "the change": dark, the result is the picture */
 .chg{background:radial-gradient(80% 46% at 50% 46%,rgba(201,169,110,.22),rgba(201,169,110,0) 72%),linear-gradient(180deg,#151515,#1E1C1A);color:#FAFAF7;padding:26px 0 40px;overflow:hidden}
@@ -152,13 +165,13 @@ footer a{color:var(--text-muted)}
 
 /* the chat */
 .ask{background:linear-gradient(180deg,#EDE2CE 0,var(--bg) 560px);padding:26px 0 48px}
-.ask-head h1{position:relative;display:inline-block;max-width:calc(6.6em + 48px);background:#151515;color:#fff;padding:18px 24px 22px;border-radius:28px;border-end-start-radius:0;font-size:clamp(34px,9.8vw,46px);line-height:1.18}
+.ask-head h1{position:relative;display:inline-block;max-width:calc(6.6em + 48px);background:#151515;color:#fff;padding:18px 24px 22px;border-radius:16px;border-end-start-radius:0;font-size:clamp(34px,9.8vw,46px);line-height:1.18}
 .ask-head h1 span{color:var(--accent)}
 .ask-head h1::after{content:"";position:absolute;top:calc(100% - 1px);left:0;width:24px;height:16px;background:#151515;clip-path:polygon(0 0,100% 0,0 100%)}
 .ask-head p{margin:26px 0 18px;font-size:17px;line-height:1.6;color:#33302B;text-wrap:pretty}
 .ask-head h2{font-size:clamp(28px,8vw,38px);line-height:1.35;margin-bottom:18px;text-wrap:balance}
 .ask-head h2::before{content:"";display:block;width:44px;height:2px;background:var(--accent);margin-bottom:14px}
-.chat{max-width:640px;margin-inline:auto;overflow:hidden;border:1px solid #DACDB4;border-radius:22px;background:#EFE7D8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%238B7355' stroke-opacity='.13' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M12 48C20 30 14 22 26 8M22 52c8-16 4-28 14-40M70 112c-4-18 8-26 4-44M82 114c-6-16 8-28 6-42M96 34c-10-6-20-2-30-10M100 44c-12-6-22-2-34-8M20 104c8-6 18-4 26-12'/%3E%3C/svg%3E");box-shadow:0 24px 54px rgba(70,52,22,.18)}
+.chat{max-width:640px;margin-inline:auto;overflow:hidden;border:1px solid #DACDB4;border-radius:16px;background:#EFE7D8;box-shadow:0 24px 54px rgba(70,52,22,.18)}
 .chat-top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1E1C1A;color:#FAFAF7;border-bottom:2px solid var(--accent)}
 .chat-top img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 12%;border:2px solid var(--accent)}
 .chat-top b{display:block;font-size:16.5px;line-height:1.4}
@@ -181,7 +194,6 @@ footer a{color:var(--text-muted)}
 .chat .last{margin-top:20px}
 .chat-foot{padding:14px 16px 16px;background:#FFFDF8;border-top:1px solid #DACDB4}
 .chat-foot .btn{width:100%;min-height:54px}
-@media (max-width:560px){.chat{margin-inline:-6px}}
 @media (min-width:821px){
   .ask{padding:64px 0 72px}
   .ask .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}

@@ -109,25 +109,50 @@ footer nav a{text-decoration:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ===== REWORK 27 Dec 2026: shared by the five versions ===== */
-.wa,.call,.lead-form button{border-radius:12px}
-.lead-form input,.lead-form select,.thanks{border-radius:10px}
-.offer li{border-radius:14px;padding:16px 20px}
+.wa,.call,.lead-form button,.lead-form input,.lead-form select,.thanks,.offer li{border-radius:14px}
+.offer li{padding:16px 20px}
+.lead-form button:hover{color:#151515}
+.bar{background:#FAFAF7}
+/* facts as four rounded tiles */
+.facts.wrap{width:calc(100% - 2*max(5vw,18px));max-width:972px;margin-block:28px;gap:10px;border:0;background:none}
+.facts.wrap div:nth-child(n){padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+/* questions as rounded cards */
+#questions details{margin-bottom:10px;padding-inline:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .areas span{border-radius:999px;padding:6px 16px}
 summary::after,ol.steps li::before{color:var(--deep)}
 .cb{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:600px){.bar .cb,.cta-in .cb{display:none}}
+@media(max-width:600px){
+.bar .cb,.cta-in .cb{display:none}
+.cta-in .wa{flex:1 1 100%}
+/* the doctor: small square photo beside the heading and first line, the rest of the text under them, in one card */
+.wrap.who{grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start;margin-inline:max(5vw,18px);padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.who img{grid-row:1/3;grid-column:1;width:104px;height:104px;aspect-ratio:1;object-position:center 12%;border-radius:14px}
+.who .prose{display:contents}
+.who h2,.who .prose p{grid-column:2}
+.who h2{margin-bottom:4px}
+.who .prose p:nth-of-type(n+2){grid-column:1/-1}
+.who .prose p:last-child{margin-bottom:0}
+}
 [hidden]{display:none!important}
 .go{display:flex;margin-top:20px}
-.go .wa{flex:1;justify-content:center;max-width:420px;min-height:56px;padding:12px 18px;font-size:18px}
+.go .wa{flex:1;justify-content:center;min-height:56px;padding:12px 18px;font-size:18px}
 .go .wa::before{content:"";flex:none;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(min-width:601px){.go .wa{max-width:420px}}
 /* before-and-after card */
 .ba{margin:0}
-.pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;border-radius:20px;overflow:hidden;background:var(--accent)}
+.pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;border-radius:16px;overflow:hidden;background:var(--accent)}
 .pair::after{content:"";position:absolute;left:50%;bottom:14px;width:38px;height:38px;margin-left:-19px;border-radius:50%;border:1px solid var(--accent);background:#151515 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center/20px no-repeat}
-.shot{position:relative;overflow:hidden;aspect-ratio:9/10;background:#2A2724}
+.shot{position:relative;overflow:hidden;aspect-ratio:3/4;background:#2A2724}
 .shot img{position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-/* the man's pictures end in a grey privacy strip: the picture is 129% of the frame, so the strip falls outside it */
-.man .shot img{height:129%;object-position:center top}
+/* the woman's after picture has a glove at its left edge: held to the right, the left 14% falls outside the frame */
+.woman .aft img{object-position:100% 35%}
+/* the man's pictures end in a grey privacy strip: held to the top and slightly enlarged, the strip falls outside the frame */
+.man .shot{aspect-ratio:4/3}
+.man .shot img{object-position:center top;transform-origin:top center}
+.man .bef img{transform:scale(1.02)}
+.man .aft img{transform:scale(1.09)}
+.man .pill{top:8px;inset-inline-start:8px;padding:2px 11px;font-size:14px}
+.man .pair::after{bottom:8px;width:32px;height:32px;margin-left:-16px;background-size:17px}
 .pill{position:absolute;top:12px;inset-inline-start:12px;padding:5px 15px;border-radius:999px;background:rgba(21,21,21,.86);color:#fff;font-size:15px;font-weight:700;line-height:1.5}
 .aft .pill{background:var(--accent);color:#151515}
 .ba figcaption,.capt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:14px;line-height:1.6}
@@ -135,8 +160,8 @@ summary::after,ol.steps li::before{color:var(--deep)}
 .ba figcaption span,.capt span{font-size:15px;color:var(--muted)}
 .ba+.ba{margin-top:28px}
 .disc{font-size:14px;line-height:1.7;color:var(--muted);margin-top:14px}
-.tabs{display:flex;gap:4px;padding:4px;margin-bottom:14px;border-radius:999px;border:1px solid var(--line);background:#fff}
-.tab{flex:1;min-height:44px;padding:6px 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:16px;font-weight:700;line-height:1.4;cursor:pointer}
+.tabs{display:flex;gap:4px;padding:4px;margin-bottom:14px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.tab{flex:1;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:16px;font-weight:700;line-height:1.4;cursor:pointer}
 .tab[aria-selected="true"]{background:#1E1C1A;color:#FAFAF7}
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* results section */
@@ -148,6 +173,10 @@ summary::after,ol.steps li::before{color:var(--deep)}
 .res .tabs,.dark .tabs{background:#1E1C1A;border-color:#4A4238}
 .res .tab,.dark .tab{color:#D8D2C7}
 .res .tab[aria-selected="true"],.dark .tab[aria-selected="true"]{background:var(--accent);color:#151515}
+/* the first visit: one charcoal band lower down */
+section.band.night:nth-of-type(n){background:#1E1C1A;color:#FAFAF7;border-bottom-color:#1E1C1A}
+.night .offer li{background:#2A2723;border:1px solid #8B7355}
+.night .offer b,.night .cb{color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){
 .rise{animation:rise .45s ease-out both}.r2{animation-delay:.08s}.r3{animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -156,10 +185,9 @@ summary::after,ol.steps li::before{color:var(--deep)}
 }
 /* ===== VERSION C: the chat ===== */
 .open-c{background:#EFE8DB;padding-block:22px 40px}
-.open-c .wrap{max-width:720px}
 .open-c h1{font-size:clamp(36px,10.4vw,46px);line-height:1.25;margin-bottom:4px}
 .open-c .lead{font-size:17px;line-height:1.6;color:#4F4A43;margin-bottom:16px}
-.chat{border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(70,54,28,.2);border:1px solid #DCCFB6}
+.chat{border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(70,54,28,.2);border:1px solid #DCCFB6}
 .chat-top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#1E1C1A;color:#FAFAF7;line-height:1.4}
 .chat-top img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 12%;border:2px solid var(--accent)}
 .chat-top b{display:block;font-size:18px}
@@ -172,15 +200,18 @@ summary::after,ol.steps li::before{color:var(--deep)}
 .chat .ans::before{inset-inline-start:-8px;clip-path:polygon(0 0,100% 0,0 100%)}
 .chat .ask::before{inset-inline-end:-8px;clip-path:polygon(0 0,100% 0,100% 100%)}
 .more{border:0;max-width:none;margin-bottom:20px}
-.more summary{justify-content:center;align-items:center;min-height:50px;padding:10px 18px;border:1px solid var(--deep);border-radius:999px;background:#fff;color:#1A1A1A;font-size:17px;font-weight:700;line-height:1.4}
+.more summary{justify-content:center;align-items:center;min-height:50px;padding:10px 18px;border:1px solid var(--deep);border-radius:14px;background:#fff;color:#1A1A1A;font-size:17px;font-weight:700;line-height:1.4}
 .more summary::after{content:"";width:9px;height:9px;border:solid var(--deep);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .more summary:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
-.more[open] summary{display:none}
+.more[open] summary{margin-bottom:20px}
+.more[open] summary::after{content:"";transform:translateY(3px) rotate(225deg)}
 .chat .last{margin-bottom:0;font-weight:700}
 .chat .go{margin-top:16px}
-.chat .go .wa{max-width:none;border-radius:999px}
-@media(max-width:600px){.open-c .wrap{padding-inline:12px}.open-c h1,.open-c .lead{padding-inline:6px}}
-@media(min-width:900px){.open-c{padding-block:56px 72px}.open-c h1{font-size:54px}.open-c .lead{font-size:19px;margin-bottom:26px}.chat .msg{max-width:76%}}
+.chat .go .wa{max-width:none}
+@media(min-width:900px){.open-c{padding-block:56px 72px}
+.open-c .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:auto 1fr;column-gap:56px}
+.open-c .chat{grid-column:2;grid-row:1/3}
+.open-c h1{font-size:50px}.open-c .lead{font-size:19px}.chat .msg{max-width:76%}}
 .chat .pre{opacity:0;transform:translateY(12px)}
 .chat .msg{transition:opacity .35s ease-out,transform .35s ease-out}
 @media(prefers-reduced-motion:reduce){.chat .pre{opacity:1;transform:none}.chat .msg{transition:none}}
@@ -237,9 +268,9 @@ summary::after,ol.steps li::before{color:var(--deep)}
 })();
 </script>
 <section class="res"><div class="wrap"><h2>نتائج من العيادة</h2>
-<div class="cases" id="cases"><div class="tabs" role="tablist" hidden><button class="tab" type="button" role="tab" id="tab-m" aria-controls="case-m" aria-selected="true">حالة رجالية</button><button class="tab" type="button" role="tab" id="tab-w" aria-controls="case-w" aria-selected="false">حالة نسائية</button></div>
-<figure class="ba man" id="case-m"><div class="pair"><div class="shot bef"><img src="/assets/ba-c0-0.webp" alt="قبل العلاج — حالة رجالية" width="900" height="866" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c0-1.webp" alt="بعد العلاج — حالة رجالية" width="900" height="790" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption><b>حالة رجالية</b><span>خطة علاجية بعد تشخيص بالتريكوسكوب</span></figcaption></figure>
-<figure class="ba woman" id="case-w"><div class="pair"><div class="shot bef"><img src="/assets/ba-c1-0.webp" alt="قبل العلاج — حالة نسائية" width="900" height="988" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c1-1.webp" alt="بعد العلاج — حالة نسائية" width="589" height="676" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption><b>حالة نسائية</b><span>متابعة بالقياس والتصوير الموحّد</span></figcaption></figure></div>
+<div class="cases" id="cases"><div class="tabs" role="tablist" hidden><button class="tab" type="button" role="tab" id="tab-w" aria-controls="case-w" aria-selected="true">حالة نسائية</button><button class="tab" type="button" role="tab" id="tab-m" aria-controls="case-m" aria-selected="false">حالة رجالية</button></div>
+<figure class="ba woman" id="case-w"><div class="pair"><div class="shot bef"><img src="/assets/ba-c1-0.webp" alt="قبل العلاج — حالة نسائية" width="900" height="988" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c1-1.webp" alt="بعد العلاج — حالة نسائية" width="589" height="676" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption><b>حالة نسائية</b><span>متابعة بالقياس والتصوير الموحّد</span></figcaption></figure>
+<figure class="ba man" id="case-m"><div class="pair"><div class="shot bef"><img src="/assets/ba-c0-0.webp" alt="قبل العلاج — حالة رجالية" width="900" height="866" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c0-1.webp" alt="بعد العلاج — حالة رجالية" width="900" height="790" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption><b>حالة رجالية</b><span>خطة علاجية بعد تشخيص بالتريكوسكوب</span></figcaption></figure></div>
 <p class="disc">* النتائج تختلف من شخص لآخر حسب الحالة والالتزام بالعلاج.</p></div></section>
 <script>
 (function(){
@@ -261,7 +292,7 @@ summary::after,ol.steps li::before{color:var(--deep)}
 </script>
 <dl class="facts wrap" style="padding:0"><div><dt>الفحص</dt><dd>بالمنظار مع صور</dd></div><div><dt>التحاليل</dt><dd>إذا احتجت</dd></div><div><dt>الخطة</dt><dd>مكتوبة وواضحة</dd></div><div><dt>المتابعة</dt><dd>نقارن بالصور</dd></div></dl>
 <section class="band"><div class="wrap prose"><h2>وش نقدر نغيّر لك؟</h2><ul class='dots'><li>تعرف سبب التساقط بالضبط، بدل التخمين.</li><li>تشوف الفرق بعينك: نصوّر فروتك اليوم ونقارن في كل مراجعة.</li><li>خطة بسيطة تمشي مع يومك ودوامك.</li><li>تطمّن إن فيه شي نقدر نسويه طالما البصيلات موجودة.</li></ul><p><b>بصراحة:</b> الشعر يبي صبر. التحسن الواضح ياخذ شهور، وأحياناً يزيد التساقط أول أسابيع العلاج، وهذا جزء من الشغل.</p></div></section>
-<section class="band"><div class="wrap"><h2>وش تحصل في زيارتك الأولى؟</h2><ol class="offer"><li><b>نسمع قصتك:</b> متى بدأ التساقط، وش جربت قبل، والتاريخ العائلي.</li><li><b>فحص فروة الرأس بالمنظار:</b> نشوف البصيلات عن قرب، ونصوّر الفروة عشان نقارن في كل مراجعة.</li><li><b>تحاليل مركّزة إذا احتجت:</b> الحديد وفيتامين د والغدة والهرمونات، لأن أي نقص يطوّل التساقط.</li><li><b>تشخيص واضح بكلام بسيط:</b> وراثي، تساقط مؤقت، ثعلبة، أو سبب ثاني، وليش صار.</li><li><b>خطة مكتوبة تناسبك:</b> علاج في البيت، وجلسات للفروة في العيادة إذا احتجت، ومواعيد متابعة.</li></ol><div class="cta-in"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a><a class="cb" href="#callback">أو خلنا نتصل عليك</a></div></div></section>
+<section class="band night"><div class="wrap"><h2>وش تحصل في زيارتك الأولى؟</h2><ol class="offer"><li><b>نسمع قصتك:</b> متى بدأ التساقط، وش جربت قبل، والتاريخ العائلي.</li><li><b>فحص فروة الرأس بالمنظار:</b> نشوف البصيلات عن قرب، ونصوّر الفروة عشان نقارن في كل مراجعة.</li><li><b>تحاليل مركّزة إذا احتجت:</b> الحديد وفيتامين د والغدة والهرمونات، لأن أي نقص يطوّل التساقط.</li><li><b>تشخيص واضح بكلام بسيط:</b> وراثي، تساقط مؤقت، ثعلبة، أو سبب ثاني، وليش صار.</li><li><b>خطة مكتوبة تناسبك:</b> علاج في البيت، وجلسات للفروة في العيادة إذا احتجت، ومواعيد متابعة.</li></ol><div class="cta-in"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a><a class="cb" href="#callback">أو خلنا نتصل عليك</a></div></div></section>
 <section class="band"><div class="wrap prose"><h2>الحالات اللي نشوفها كل يوم</h2><p>التساقط مو نوع واحد، وكل نوع له علاج مختلف. عشان كذا التشخيص الصحيح هو أول خطوة، مو تجربة زيوت وشامبوهات.</p><div class="areas"><span>الصلع الوراثي عند الرجال</span><span>خفة الشعر عند النساء</span><span>التساقط الشديد المفاجئ</span><span>التساقط بعد التنحيف أو المرض</span><span>الثعلبة</span><span>تساقط مع حكة أو قشرة</span></div></div></section>
 <section class="band"><div class="wrap two">
   <div><h2>يناسبك تراجعنا إذا</h2><ul class="dots"><li>التساقط مستمر أكثر من ٣ شهور</li><li>الفرق صار أعرض، أو المقدمة بدأت ترجع</li><li>صرت تشوف فروة الرأس بوضوح تحت الإضاءة</li><li>عندك تاريخ عائلي لخفة الشعر</li></ul></div>
