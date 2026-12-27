@@ -108,25 +108,157 @@ footer nav a{text-decoration:none}
 @media(max-width:600px){.who{grid-template-columns:1fr;gap:12px}.who img{max-width:200px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.hero-dark{background:#1A1A1A;color:#FAFAF7;padding-block:clamp(28px,5vw,64px)}
-.hero-dark h1{color:var(--accent);font-size:clamp(29px,4.2vw,44px);margin-bottom:14px}
-.hero-dark p{max-width:62ch;margin-bottom:22px;color:#E8E4DD}
-.hero-dark ol.steps b{color:#fff}
-@media(max-width:600px){.hero-dark ol.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hero-dark ol.steps li{font-size:15px;line-height:1.6}}
-.hero-2 h2{color:var(--accent);font-size:clamp(27px,3.6vw,38px);margin-bottom:18px}
+/* ===== REWORK 27 Dec 2026: shared by the five versions ===== */
+.wa,.call,.lead-form button{border-radius:12px}
+.lead-form input,.lead-form select,.thanks{border-radius:10px}
+.offer li{border-radius:14px;padding:16px 20px}
+.areas span{border-radius:999px;padding:6px 16px}
+summary::after,ol.steps li::before{color:var(--deep)}
+.cb{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:600px){.bar .cb,.cta-in .cb{display:none}}
+[hidden]{display:none!important}
+.go{display:flex;margin-top:20px}
+.go .wa{flex:1;justify-content:center;max-width:420px;min-height:56px;padding:12px 18px;font-size:18px}
+.go .wa::before{content:"";flex:none;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* before-and-after card */
+.ba{margin:0}
+.pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;border-radius:20px;overflow:hidden;background:var(--accent)}
+.pair::after{content:"";position:absolute;left:50%;bottom:14px;width:38px;height:38px;margin-left:-19px;border-radius:50%;border:1px solid var(--accent);background:#151515 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center/20px no-repeat}
+.shot{position:relative;overflow:hidden;aspect-ratio:9/10;background:#2A2724}
+.shot img{position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+/* the man's pictures end in a grey privacy strip: the picture is 129% of the frame, so the strip falls outside it */
+.man .shot img{height:129%;object-position:center top}
+.pill{position:absolute;top:12px;inset-inline-start:12px;padding:5px 15px;border-radius:999px;background:rgba(21,21,21,.86);color:#fff;font-size:15px;font-weight:700;line-height:1.5}
+.aft .pill{background:var(--accent);color:#151515}
+.ba figcaption,.capt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:14px;line-height:1.6}
+.ba figcaption b,.capt b{font-size:18px}
+.ba figcaption span,.capt span{font-size:15px;color:var(--muted)}
+.ba+.ba{margin-top:28px}
+.disc{font-size:14px;line-height:1.7;color:var(--muted);margin-top:14px}
+.tabs{display:flex;gap:4px;padding:4px;margin-bottom:14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.tab{flex:1;min-height:44px;padding:6px 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:16px;font-weight:700;line-height:1.4;cursor:pointer}
+.tab[aria-selected="true"]{background:#1E1C1A;color:#FAFAF7}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* results section */
+.res{background:#151515;color:#FAFAF7;padding-block:clamp(44px,6vw,80px)}
+.res .wrap{max-width:760px}
+.res h2{font-size:clamp(30px,8vw,42px);margin-bottom:20px;color:#FAFAF7}
+.res h2::after,.rule::after{content:"";display:block;width:56px;height:2px;margin-top:14px;background:var(--accent)}
+.res .disc,.res .ba figcaption span,.dark .disc,.dark .ba figcaption span{color:#BDB6AA}
+.res .tabs,.dark .tabs{background:#1E1C1A;border-color:#4A4238}
+.res .tab,.dark .tab{color:#D8D2C7}
+.res .tab[aria-selected="true"],.dark .tab[aria-selected="true"]{background:var(--accent);color:#151515}
+@media(prefers-reduced-motion:no-preference){
+.rise{animation:rise .45s ease-out both}.r2{animation-delay:.08s}.r3{animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pair .aft{animation:wipe .5s cubic-bezier(.4,0,.2,1) .3s both}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+}
+/* ===== VERSION C: the chat ===== */
+.open-c{background:#EFE8DB;padding-block:22px 40px}
+.open-c .wrap{max-width:720px}
+.open-c h1{font-size:clamp(36px,10.4vw,46px);line-height:1.25;margin-bottom:4px}
+.open-c .lead{font-size:17px;line-height:1.6;color:#4F4A43;margin-bottom:16px}
+.chat{border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(70,54,28,.2);border:1px solid #DCCFB6}
+.chat-top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#1E1C1A;color:#FAFAF7;line-height:1.4}
+.chat-top img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 12%;border:2px solid var(--accent)}
+.chat-top b{display:block;font-size:18px}
+.chat-top span{display:block;font-size:14px;color:#D3C6AC}
+.chat-body{padding:18px 16px 20px;background:#F8F2E6 radial-gradient(#E6DAC2 1.2px,transparent 1.4px) 0 0/18px 18px}
+.chat .msg{position:relative;width:fit-content;max-width:86%;margin:0 0 8px;padding:10px 14px;border-radius:16px;font-size:17px;line-height:1.65;color:#1A1A1A;box-shadow:0 1px 2px rgba(60,46,24,.16)}
+.chat .ask{margin-inline-start:auto;background:#D5EFD6;font-weight:500;border-start-end-radius:0}
+.chat .ans{margin-bottom:20px;background:#fff;border-start-start-radius:0}
+.chat .msg::before{content:"";position:absolute;top:0;width:9px;height:13px;background:inherit}
+.chat .ans::before{inset-inline-start:-8px;clip-path:polygon(0 0,100% 0,0 100%)}
+.chat .ask::before{inset-inline-end:-8px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.more{border:0;max-width:none;margin-bottom:20px}
+.more summary{justify-content:center;align-items:center;min-height:50px;padding:10px 18px;border:1px solid var(--deep);border-radius:999px;background:#fff;color:#1A1A1A;font-size:17px;font-weight:700;line-height:1.4}
+.more summary::after{content:"";width:9px;height:9px;border:solid var(--deep);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.more summary:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.more[open] summary{display:none}
+.chat .last{margin-bottom:0;font-weight:700}
+.chat .go{margin-top:16px}
+.chat .go .wa{max-width:none;border-radius:999px}
+@media(max-width:600px){.open-c .wrap{padding-inline:12px}.open-c h1,.open-c .lead{padding-inline:6px}}
+@media(min-width:900px){.open-c{padding-block:56px 72px}.open-c h1{font-size:54px}.open-c .lead{font-size:19px;margin-bottom:26px}.chat .msg{max-width:76%}}
+.chat .pre{opacity:0;transform:translateY(12px)}
+.chat .msg{transition:opacity .35s ease-out,transform .35s ease-out}
+@media(prefers-reduced-motion:reduce){.chat .pre{opacity:1;transform:none}.chat .msg{transition:none}}
 </style>
 </head>
-<body data-page="hair-loss-c">
+<body class="v-c" data-page="hair-loss-c">
 <header class="top"><div class="wrap">
   <a class="brand" href="https://mohammedqahtani.com/"><b>د. محمد القحطاني</b><span>استشاري الشعر</span></a>
   <span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="cred">البورد السعودي · زمالة كندية</span><a href="/en/" hreflang="en" lang="en" style="font-size:14px;font-weight:700;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:20px;padding:4px 12px;line-height:1.4">EN</a></span>
 </div></header>
 <main>
-<div class="hero-dark"><div class="wrap"><h1>خلنا نعرف ليش شعرك يتساقط، بدل التخمين</h1><p>التساقط مو نوع واحد، وكل نوع له علاج مختلف. نفحص فروتك بالمنظار، نشرح لك السبب بكلام بسيط، وتطلع بخطة مكتوبة.</p><ol class="steps"><li><b>الفحص</b>نسمع قصتك ونفحص الفروة بالمنظار.</li><li><b>التشخيص</b>نشرح لك نوع التساقط وسببه بكلام بسيط.</li><li><b>الخطة</b>خطة مكتوبة تبدأ فيها من بكرة.</li><li><b>المتابعة</b>نشوفك في مراجعة ونقارن بالصور.</li></ol></div></div>
-<div class="wrap hero hero-2">
-  <div><h2>تشوف شعرك يخف ومحد مصدقك؟</h2><p>الربطة صارت أخف، أو الفرق صار أوسع، أو المقدمة بدأت ترجع، وتعبت وأنت تدوّر حل بين الزيوت والشامبوهات. هذا مو تقصير منك، أغلب اللي جربته ما كان مصمم لنوع التساقط اللي عندك. نبدأ بالسبب، ونطلع معك بخطة واضحة تعرف فيها وش يصير لشعرك.</p></div>
-  <figure class="hero-img"><img src="/assets/img/hair/scalp-exam.webp" alt="طبيب يفحص فروة رأس مريضة بعدسة الفحص" width="960" height="720" loading="lazy" decoding="async" style="aspect-ratio:4/3"><figcaption>صورة توضيحية</figcaption></figure>
-</div>
+<div class="open-c"><div class="wrap">
+<h1 class="rise">اسأل قبل ما تحجز</h1>
+<p class="lead rise r2">هذي الأسئلة اللي توصلنا كل يوم على الواتساب، وجوابها.</p>
+<div class="chat rise r3"><div class="chat-top"><img src="/assets/dr-mohammed-lp.jpg" alt="د. محمد القحطاني" width="900" height="1758" fetchpriority="high" decoding="async"><div><b>د. محمد القحطاني</b><span>استشاري الشعر</span></div></div>
+<div class="chat-body">
+<p class="msg ask">فيه أمل شعري يرجع؟</p>
+<p class="msg ans">طالما البصيلات موجودة، فيه شي نقدر نسويه. وكل ما بدينا بدري كان أفضل، لأن العلاج يحافظ على الشعر الموجود أكثر من إنه يرجّع شعر راح من سنين. الفحص بالمنظار يوضّح لنا وش الممكن في حالتك.</p>
+<p class="msg ask">كم سعر الكشف والجلسات؟</p>
+<p class="msg ans">التنسيق يعطيك سعر الكشف، وأسعار الجلسات يحددها الدكتور بعد الفحص لأنها تختلف حسب حالتك.</p>
+<p class="msg ask">أقدر أرسل صور بدل الزيارة؟</p>
+<p class="msg ans">لا. التشخيص يحتاج فحص الفروة بالمنظار في العيادة، وبعدها نتابع معك.</p>
+<p class="msg ask">هل لازم تحاليل؟</p>
+<p class="msg ans">مو دايم. نطلبها إذا الفحص أو قصتك تشير لسبب داخلي، وأي نقص نعالجه لأنه يطوّل التساقط.</p>
+<details class="more"><summary>شوف باقي الأسئلة</summary>
+<p class="msg ask">متى أشوف تحسن؟</p>
+<p class="msg ans">التساقط عادةً يخف خلال أسابيع إلى شهور حسب السبب، والكثافة تحتاج وقت أطول. عشان كذا نقارن بالصور في كل مراجعة.</p>
+<p class="msg ask">التساقط زاد أول العلاج، طبيعي؟</p>
+<p class="msg ans">إيه، أحياناً يزيد التساقط أول أسابيع العلاج، وهذي علامة إن العلاج بدأ يشتغل. يوقف خلال أسابيع، فنكمّل ونتابع بالصور.</p>
+<p class="msg ask">لازم أستمر على العلاج طول العمر؟</p>
+<p class="msg ans">يعتمد على نوع التساقط ونوع العلاج. التساقط المؤقت علاجه له مدة وتنتهي، والوراثي يحتاج استمرار عشان نحافظ على النتيجة. نوضّح لك هذا من أول زيارة.</p>
+<p class="msg ask">أحتاج جلسات للفروة، ولا يكفي علاج البيت؟</p>
+<p class="msg ans">يعتمد على حالتك. بعض الحالات يكفيها علاج في البيت، وبعضها نضيف لها جلسات للفروة في العيادة. الدكتور يحدد بعد الفحص، والجلسات تكون مع العلاج مو بداله.</p>
+<p class="msg ask">العلاج للرجال والنساء؟</p>
+<p class="msg ans">إيه. نشوف الرجال والنساء، وكل واحد له خطة حسب نوع التساقط عنده.</p>
+<p class="msg ask">مين بيفحصني، ووين العيادة؟</p>
+<p class="msg ans">د. محمد القحطاني بنفسه: يفحصك ويشرح لك ويسوي الجلسة بنفسه. والعيادة في نويا، حي النخيل، الرياض.</p>
+</details>
+<p class="msg ans last">سؤالك مو هنا؟ اكتبه لنا.</p>
+<div class="go"><a class="wa wa-in" href="#" rel="noopener">كمّل على واتساب</a></div>
+</div></div>
+</div></div>
+<script>
+(function(){
+  // bubbles below the first screen fade in when reached; without this script they are simply there
+  if(!('IntersectionObserver' in window)||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io=new IntersectionObserver(function(list){
+    var n=0; list.forEach(function(x){ if(!x.isIntersecting) return; x.target.style.transitionDelay=(n++*90)+'ms'; x.target.classList.remove('pre'); io.unobserve(x.target) });
+  },{rootMargin:'0px 0px -6% 0px'});
+  [].forEach.call(document.querySelectorAll('.chat .msg'),function(m){
+    if(m.offsetParent&&m.getBoundingClientRect().top<innerHeight) return;
+    m.classList.add('pre'); io.observe(m);
+  });
+})();
+</script>
+<section class="res"><div class="wrap"><h2>نتائج من العيادة</h2>
+<div class="cases" id="cases"><div class="tabs" role="tablist" hidden><button class="tab" type="button" role="tab" id="tab-m" aria-controls="case-m" aria-selected="true">حالة رجالية</button><button class="tab" type="button" role="tab" id="tab-w" aria-controls="case-w" aria-selected="false">حالة نسائية</button></div>
+<figure class="ba man" id="case-m"><div class="pair"><div class="shot bef"><img src="/assets/ba-c0-0.webp" alt="قبل العلاج — حالة رجالية" width="900" height="866" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c0-1.webp" alt="بعد العلاج — حالة رجالية" width="900" height="790" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption><b>حالة رجالية</b><span>خطة علاجية بعد تشخيص بالتريكوسكوب</span></figcaption></figure>
+<figure class="ba woman" id="case-w"><div class="pair"><div class="shot bef"><img src="/assets/ba-c1-0.webp" alt="قبل العلاج — حالة نسائية" width="900" height="988" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c1-1.webp" alt="بعد العلاج — حالة نسائية" width="589" height="676" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption><b>حالة نسائية</b><span>متابعة بالقياس والتصوير الموحّد</span></figcaption></figure></div>
+<p class="disc">* النتائج تختلف من شخص لآخر حسب الحالة والالتزام بالعلاج.</p></div></section>
+<script>
+(function(){
+  var box=document.getElementById('cases'); if(!box) return;
+  var bar=box.querySelector('.tabs'), tabs=[].slice.call(box.querySelectorAll('.tab')), cards=[].slice.call(box.querySelectorAll('.ba'));
+  if(!bar||tabs.length!==cards.length) return;
+  function show(n){ tabs.forEach(function(b,i){ var on=i===n; b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; cards[i].hidden=!on }) }
+  tabs.forEach(function(b,i){
+    cards[i].setAttribute('role','tabpanel'); cards[i].setAttribute('aria-labelledby',b.id);
+    b.addEventListener('click',function(){ show(i) });
+    b.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); var n=(i+1)%tabs.length; show(n); tabs[n].focus() } });
+  });
+  // once the first case is on screen, fetch the second so that the switch is instant
+  var img=cards[0].querySelector('img');
+  function warm(){ [].forEach.call(cards[1].querySelectorAll('img'),function(x){ x.loading='eager' }) }
+  if(img.complete&&img.naturalWidth) warm(); else img.addEventListener('load',warm);
+  show(0); bar.hidden=false;
+})();
+</script>
 <dl class="facts wrap" style="padding:0"><div><dt>الفحص</dt><dd>بالمنظار مع صور</dd></div><div><dt>التحاليل</dt><dd>إذا احتجت</dd></div><div><dt>الخطة</dt><dd>مكتوبة وواضحة</dd></div><div><dt>المتابعة</dt><dd>نقارن بالصور</dd></div></dl>
 <section class="band"><div class="wrap prose"><h2>وش نقدر نغيّر لك؟</h2><ul class='dots'><li>تعرف سبب التساقط بالضبط، بدل التخمين.</li><li>تشوف الفرق بعينك: نصوّر فروتك اليوم ونقارن في كل مراجعة.</li><li>خطة بسيطة تمشي مع يومك ودوامك.</li><li>تطمّن إن فيه شي نقدر نسويه طالما البصيلات موجودة.</li></ul><p><b>بصراحة:</b> الشعر يبي صبر. التحسن الواضح ياخذ شهور، وأحياناً يزيد التساقط أول أسابيع العلاج، وهذا جزء من الشغل.</p></div></section>
 <section class="band"><div class="wrap"><h2>وش تحصل في زيارتك الأولى؟</h2><ol class="offer"><li><b>نسمع قصتك:</b> متى بدأ التساقط، وش جربت قبل، والتاريخ العائلي.</li><li><b>فحص فروة الرأس بالمنظار:</b> نشوف البصيلات عن قرب، ونصوّر الفروة عشان نقارن في كل مراجعة.</li><li><b>تحاليل مركّزة إذا احتجت:</b> الحديد وفيتامين د والغدة والهرمونات، لأن أي نقص يطوّل التساقط.</li><li><b>تشخيص واضح بكلام بسيط:</b> وراثي، تساقط مؤقت، ثعلبة، أو سبب ثاني، وليش صار.</li><li><b>خطة مكتوبة تناسبك:</b> علاج في البيت، وجلسات للفروة في العيادة إذا احتجت، ومواعيد متابعة.</li></ol><div class="cta-in"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a><a class="cb" href="#callback">أو خلنا نتصل عليك</a></div></div></section>
@@ -135,9 +267,8 @@ footer nav a{text-decoration:none}
   <div><h2>يناسبك تراجعنا إذا</h2><ul class="dots"><li>التساقط مستمر أكثر من ٣ شهور</li><li>الفرق صار أعرض، أو المقدمة بدأت ترجع</li><li>صرت تشوف فروة الرأس بوضوح تحت الإضاءة</li><li>عندك تاريخ عائلي لخفة الشعر</li></ul></div>
   <div><h2>لا تتأخر إذا</h2><ul class="dots no"><li>بقعة فاضية ظهرت فجأة</li><li>تساقط مع حكة أو احمرار أو ألم في الفروة</li><li>تساقط في الحواجب أو اللحية مع شعر الراس</li></ul></div>
 </div></section>
+<section class="band"><div class="wrap"><h2>وش تتوقع؟</h2><ol class="steps"><li><b>الفحص</b>نسمع قصتك ونفحص الفروة بالمنظار.</li><li><b>التشخيص</b>نشرح لك نوع التساقط وسببه بكلام بسيط.</li><li><b>الخطة</b>خطة مكتوبة تبدأ فيها من بكرة.</li><li><b>المتابعة</b>نشوفك في مراجعة ونقارن بالصور.</li></ol></div></section>
 <section class="band"><div class="wrap who"><img src="/assets/dr-mohammed-lp.jpg" alt="د. محمد القحطاني" width="900" height="1758" loading="lazy" decoding="async"><div class="prose"><h2>مين بيشوفك؟</h2><p><b>د. محمد القحطاني</b>، استشاري الشعر. البورد السعودي، وزمالة كندية.</p><p>نفس الطبيب يفحصك ويشرح لك ويسوي الجلسة بنفسه. ونهتم إنك تفهم خطتك وتطمّن قبل أي علاج.</p><p class="note">عيادة نويا، حي النخيل، الرياض</p></div></div></section>
-<!-- BEFORE-AFTER SLOT: Dr. Mohammed's own before-and-after photos for this treatment go in .ba-grid (with patient consent; no stock photos). Remove the hidden attribute once photos are added. -->
-<section class="band" id="before-after" hidden><div class="wrap"><h2>قبل وبعد من حالاتنا</h2><div class="ba-grid"></div><p class="note">صور حقيقية لحالات عالجها د. محمد القحطاني بموافقتهم. النتيجة تختلف من شخص لشخص.</p></div></section>
 <section class="band" id="callback"><div class="wrap">
   <h2>تبي نتصل عليك؟</h2>
   <p class="note" style="margin-bottom:18px">اكتب اسمك ورقم جوالك، والتنسيق يتصل عليك في أوقات العيادة ويرتب موعدك.</p>
@@ -151,18 +282,6 @@ footer nav a{text-decoration:none}
   </form>
   <div class="thanks" id="leadThanks" role="status"><b>وصلنا طلبك.</b> بيتصل عليك التنسيق في أقرب وقت خلال أوقات العيادة.</div>
 </div></section>
-<section class="band" id="questions"><div class="wrap"><h2>أسئلة توصلنا كل يوم عن تساقط الشعر، وجوابها</h2><p class="note" style="font-size:16px;margin-bottom:10px">قبل ما تحجز، هذي إجابات واضحة على اللي يسأل عنه أغلب الناس. وإذا سؤالك مو موجود، اسألنا على الواتساب.</p>
-<details open><summary>فيه أمل شعري يرجع؟</summary><p>طالما البصيلات موجودة، فيه شي نقدر نسويه. وكل ما بدينا بدري كان أفضل، لأن العلاج يحافظ على الشعر الموجود أكثر من إنه يرجّع شعر راح من سنين. الفحص بالمنظار يوضّح لنا وش الممكن في حالتك.</p></details>
-<details><summary>كم سعر الكشف والجلسات؟</summary><p>التنسيق يعطيك سعر الكشف، وأسعار الجلسات يحددها الدكتور بعد الفحص لأنها تختلف حسب حالتك.</p></details>
-<details><summary>أقدر أرسل صور بدل الزيارة؟</summary><p>لا. التشخيص يحتاج فحص الفروة بالمنظار في العيادة، وبعدها نتابع معك.</p></details>
-<details><summary>هل لازم تحاليل؟</summary><p>مو دايم. نطلبها إذا الفحص أو قصتك تشير لسبب داخلي، وأي نقص نعالجه لأنه يطوّل التساقط.</p></details>
-<details><summary>متى أشوف تحسن؟</summary><p>التساقط عادةً يخف خلال أسابيع إلى شهور حسب السبب، والكثافة تحتاج وقت أطول. عشان كذا نقارن بالصور في كل مراجعة.</p></details>
-<details><summary>التساقط زاد أول العلاج، طبيعي؟</summary><p>إيه، أحياناً يزيد التساقط أول أسابيع العلاج، وهذي علامة إن العلاج بدأ يشتغل. يوقف خلال أسابيع، فنكمّل ونتابع بالصور.</p></details>
-<details><summary>لازم أستمر على العلاج طول العمر؟</summary><p>يعتمد على نوع التساقط ونوع العلاج. التساقط المؤقت علاجه له مدة وتنتهي، والوراثي يحتاج استمرار عشان نحافظ على النتيجة. نوضّح لك هذا من أول زيارة.</p></details>
-<details><summary>أحتاج جلسات للفروة، ولا يكفي علاج البيت؟</summary><p>يعتمد على حالتك. بعض الحالات يكفيها علاج في البيت، وبعضها نضيف لها جلسات للفروة في العيادة. الدكتور يحدد بعد الفحص، والجلسات تكون مع العلاج مو بداله.</p></details>
-<details><summary>العلاج للرجال والنساء؟</summary><p>إيه. نشوف الرجال والنساء، وكل واحد له خطة حسب نوع التساقط عنده.</p></details>
-<details><summary>مين بيفحصني، ووين العيادة؟</summary><p>د. محمد القحطاني بنفسه: يفحصك ويشرح لك ويسوي الجلسة بنفسه. والعيادة في نويا، حي النخيل، الرياض.</p></details>
-<div class="cta-in"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a><a class="cb" href="#callback">أو خلنا نتصل عليك</a></div></div></section>
 </main>
 <footer class="wrap">
   <nav aria-label="صفحات الشعر"><a href='/conditions/aga/'>الصلع الوراثي</a><a href='/conditions/telogen-effluvium/'>التساقط المؤقت</a><a href='/conditions/alopecia-areata/'>الثعلبة</a><a href='/conditions/mens-hair-loss-riyadh/'>تساقط الشعر عند الرجال</a><a href='/conditions/womens-hair-loss-riyadh/'>تساقط الشعر عند النساء</a></nav>

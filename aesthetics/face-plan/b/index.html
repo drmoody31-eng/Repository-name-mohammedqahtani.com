@@ -108,11 +108,38 @@ footer nav a{text-decoration:none}
 @media(max-width:600px){.who{grid-template-columns:1fr;gap:12px}.who img{max-width:200px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.hero-q{grid-template-columns:1fr;padding-block:clamp(24px,4vw,48px) 0}
-.check{list-style:none;background:#fff;border:1px solid var(--accent);border-radius:10px;padding:14px 18px;margin-top:16px;max-width:560px}
-.check li{position:relative;padding-inline-start:30px;margin-block:8px;font-weight:500}
-.check li::before{content:"✓";position:absolute;inset-inline-start:2px;top:0;color:var(--wa);font-weight:700}
-.hero-2 h2{color:var(--accent);font-size:clamp(27px,3.6vw,38px);margin-bottom:18px}
+/* ===== test version b: video cover, then "what bothers you?" ===== */
+.cov{position:relative;isolation:isolate;overflow:hidden;background:#151515;height:clamp(380px,60vh,640px);height:clamp(380px,60svh,640px)}
+.cov img,.cov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 50%}
+.cov::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,13,16,.88) 0,rgba(12,13,16,.76) 28%,rgba(12,13,16,.42) 46%,rgba(12,13,16,.06) 66%,rgba(12,13,16,.3) 100%)}
+.cov .wrap{position:relative;z-index:2;padding-top:clamp(22px,4vh,56px)}
+.cov h1{color:#fff;font-size:clamp(34px,9.4vw,52px);line-height:1.3;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.cov h1 span{display:block;color:#E2C58B}
+.cov small{position:absolute;z-index:2;bottom:38px;inset-inline-end:14px;font-size:12px;line-height:1.5;color:#fff;background:rgba(12,13,16,.66);border-radius:999px;padding:2px 10px}
+.pk{position:relative;z-index:3;margin-top:-28px;background:var(--bg);border-radius:26px 26px 0 0;border-top:2px solid var(--accent);padding-block:20px 8px}
+.pk h2{font-size:clamp(21px,5.8vw,28px);margin-bottom:14px}
+.pk-chips{display:flex;flex-wrap:wrap;gap:10px;max-width:760px}
+.pk-chip{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border:1.5px solid #D5C8AF;border-radius:999px;background:#fff;color:var(--text);font-weight:700;font-size:16px;line-height:1.4;text-align:center;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
+.pk-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pk-chip[aria-selected=true]{background:#151515;color:#E2C58B;border-color:var(--accent)}
+.pk-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px;max-width:760px}
+.pk-panel{display:flex;flex-direction:column;background:linear-gradient(160deg,#25221E,#151515);color:#FAFAF7;border-radius:20px;padding:22px 20px 20px;box-shadow:0 20px 44px rgba(40,30,12,.2)}
+.pk-panel h3{margin:0 0 8px;color:var(--accent);font-size:17px}
+.pk-panel .say{font-size:clamp(20px,5.6vw,24px);font-weight:500;line-height:1.6;text-wrap:pretty}
+.pk-panel .fix{margin:16px 0 20px;padding-top:14px;border-top:1px solid rgba(201,169,110,.45);font-size:16px;line-height:1.7;color:#D9D3C8}
+.pk-panel .wa{flex:none;margin-top:auto;justify-content:center;width:100%;min-height:54px;border-radius:14px;white-space:normal;text-align:center}
+.pk-on .pk-panel{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(8px)}
+.pk-on .pk-panel h3{display:none}
+.pk-on .pk-panel.on{visibility:visible;opacity:1;transform:none}
+.tick{padding-block:28px 40px}
+.check{list-style:none;background:#fff;border:1px solid var(--accent);border-radius:20px;padding:8px 20px;max-width:760px;box-shadow:0 14px 34px rgba(70,52,22,.08)}
+.check li{position:relative;padding:14px 0;padding-inline-start:42px;font-weight:500;line-height:1.6;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"✓";position:absolute;inset-inline-start:0;top:14px;width:28px;height:28px;border-radius:50%;background:#151515;color:var(--accent);font-weight:700;font-size:15px;line-height:28px;text-align:center}
+@media(min-width:821px){.cov{height:min(70vh,640px)}.cov img,.cov video{object-position:50% 55%}.pk-panel{padding:30px 32px 28px}.pk-panel .wa{width:auto;align-self:flex-start}}
+@media(prefers-reduced-motion:no-preference){.cov h1{animation:cov-in .45s ease-out both}.pk-on .pk-panel.on{transition:opacity .3s ease-out,transform .3s ease-out}}
+@media(prefers-reduced-motion:reduce){.cov video{display:none}.pk-chip{transition:none}}
+@keyframes cov-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body data-page="aesthetics-face-plan-b">
@@ -121,11 +148,56 @@ footer nav a{text-decoration:none}
   <span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="cred">البورد السعودي · زمالة كندية</span><a href="/aesthetics/en/" hreflang="en" lang="en" style="font-size:14px;font-weight:700;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:20px;padding:4px 12px;line-height:1.4">EN</a></span>
 </div></header>
 <main>
-<div class="wrap hero hero-q"><div><h1>نتيجة طبيعية تشبهك، بخطة وحدة واضحة</h1><p>نشوف وجهك كامل في زيارة وحدة، ونرتب معك وش يعطيك أكبر فرق أول.</p><ul class="check"><li>خطة وحدة واضحة بدل علاجات متفرقة.</li><li>تعرف وش أول شي يستاهل، ووش يقدر يستنى.</li><li>نتيجة طبيعية تشبهك، مو ملامح جديدة.</li><li>وإذا قررت، أول جلسة ممكن نفس اليوم.</li></ul></div></div>
-<div class="wrap hero hero-2">
-  <div><h2>تشوف وجهك تعبان وما تدري من وين تبدأ؟</h2><p>خطوط هنا، ترهل بسيط هناك، بشرة باهتة، وكل مكان يقول لك علاج مختلف. هذا مو منك، المشكلة إن الوجه ينعالج قطعة قطعة. نشوف وجهك كامل في زيارة وحدة، ونرتب معك وش يعطيك أكبر فرق أول.</p></div>
-  <figure class="hero-img"><img src="/assets/marking-cheek.jpg" alt="طبيب يقيّم ملامح الوجه قبل العلاج" width="1422" height="802" loading="lazy" decoding="async" style="aspect-ratio:4/3"><figcaption>صورة توضيحية</figcaption></figure>
+<div class="cov">
+  <img src="/assets/marking-cheek.jpg" alt="طبيب يقيّم ملامح الوجه قبل العلاج" width="1422" height="802" fetchpriority="high" decoding="async">
+  <video src="/assets/marking-cheek.mp4" poster="/assets/marking-cheek.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap"><h1>نتيجة طبيعية تشبهك، <span>بخطة وحدة واضحة</span></h1></div>
+  <small>صورة توضيحية</small>
 </div>
+<div class="pk" id="picker"><div class="wrap">
+  <h2>وش أكثر شي يضايقك؟ اضغط عليه:</h2>
+  <div class="pk-chips">
+    <a class="pk-chip" id="pkt-1" href="#pk-1">الخطوط والتجاعيد</a>
+    <a class="pk-chip" id="pkt-2" href="#pk-2">الترهل وفقد الامتلاء</a>
+    <a class="pk-chip" id="pkt-3" href="#pk-3">البشرة الباهتة والناشفة</a>
+    <a class="pk-chip" id="pkt-4" href="#pk-4">التصبغات وآثار الحبوب</a>
+    <a class="pk-chip" id="pkt-5" href="#pk-5">عرض الفك</a>
+  </div>
+  <div class="pk-panels">
+    <div class="pk-panel" id="pk-1"><h3>الخطوط والتجاعيد</h3><p class="say">حقن دقيقة تنعّم خطوط الجبهة وبين الحواجب وحول العين.</p><p class="fix">نشوف وجهك كامل في زيارة وحدة، ونرتب معك وش يعطيك أكبر فرق أول.</p><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a></div>
+    <div class="pk-panel" id="pk-2"><h3>الترهل وفقد الامتلاء</h3><p class="say">محفزات الكولاجين تبني الدعم بالتدريج، وفيلر بكمية محسوبة إذا احتجت.</p><p class="fix">نشوف وجهك كامل في زيارة وحدة، ونرتب معك وش يعطيك أكبر فرق أول.</p><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a></div>
+    <div class="pk-panel" id="pk-3"><h3>البشرة الباهتة والناشفة</h3><p class="say">معززات البشرة والشد المائي.</p><p class="fix">نشوف وجهك كامل في زيارة وحدة، ونرتب معك وش يعطيك أكبر فرق أول.</p><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a></div>
+    <div class="pk-panel" id="pk-4"><h3>التصبغات وآثار الحبوب</h3><p class="say">ليزر البيكو والفراكشنال، والتقشير الكيميائي والبارد، والديرمابن.</p><p class="fix">نشوف وجهك كامل في زيارة وحدة، ونرتب معك وش يعطيك أكبر فرق أول.</p><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a></div>
+    <div class="pk-panel" id="pk-5"><h3>عرض الفك</h3><p class="say">حقن ترخي عضلة المضغ.</p><p class="fix">نشوف وجهك كامل في زيارة وحدة، ونرتب معك وش يعطيك أكبر فرق أول.</p><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a></div>
+  </div>
+</div></div>
+<script>
+(function(){
+  try{
+    var box=document.getElementById('picker'),chips=[].slice.call(box.querySelectorAll('.pk-chip')),panels=[].slice.call(box.querySelectorAll('.pk-panel'));
+    if(!chips.length||chips.length!==panels.length)return;
+    var show=function(n,focus){
+      chips.forEach(function(c,i){c.setAttribute('aria-selected',i===n?'true':'false');c.tabIndex=i===n?0:-1});
+      panels.forEach(function(p,i){p.classList.toggle('on',i===n)});
+      if(focus)chips[n].focus();
+    };
+    box.querySelector('.pk-chips').setAttribute('role','tablist');
+    chips.forEach(function(c,i){
+      c.setAttribute('role','tab');c.setAttribute('aria-controls',panels[i].id);
+      panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',c.id);
+      c.addEventListener('click',function(e){e.preventDefault();show(i)});
+      c.addEventListener('keydown',function(e){
+        var d={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1}[e.key];
+        if(d){e.preventDefault();show((i+d+chips.length)%chips.length,true)}
+        else if(e.key===' '){e.preventDefault();show(i)}
+      });
+    });
+    show(0);box.classList.add('pk-on');
+  }catch(e){}
+  try{var v=document.querySelector('.cov video');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}}catch(e){}
+})();
+</script>
+<div class="wrap tick"><ul class="check"><li>خطة وحدة واضحة بدل علاجات متفرقة.</li><li>تعرف وش أول شي يستاهل، ووش يقدر يستنى.</li><li>نتيجة طبيعية تشبهك، مو ملامح جديدة.</li><li>وإذا قررت، أول جلسة ممكن نفس اليوم.</li></ul></div>
 <dl class="facts wrap" style="padding:0"><div><dt>التقييم</dt><dd>الوجه كامل</dd></div><div><dt>أول جلسة</dt><dd>ممكن نفس اليوم</dd></div><div><dt>الرجوع لدوامك</dt><dd>غالباً نفس اليوم</dd></div><div><dt>النتيجة</dt><dd>طبيعية تشبهك</dd></div></dl>
 <section class="band"><div class="wrap prose"><p><b>بصراحة:</b> الفرق الكامل يجي على مراحل، مو من زيارة وحدة، وإذا اللي تحتاجه جراحة نقول لك بصراحة.</p></div></section>
 <section class="band"><div class="wrap"><h2>وش تحصل في الزيارة؟</h2><ol class="offer"><li><b>نسمعك:</b> وش أكثر شي يضايقك لما تشوف وجهك في المراية.</li><li><b>نفحص الوجه كامل:</b> الخطوط، الامتلاء والترهل، جودة البشرة، اللون والتصبغات.</li><li><b>نرتب الأولويات:</b> وش يعطيك أكبر فرق أول، ووش يقدر يستنى.</li><li><b>خطة واضحة:</b> نشرح لك كل خيار، وش يسوي، كم جلسة تقريباً، ومتى تشوف الفرق.</li><li><b>إذا قررت:</b> أول جلسة ممكن تكون في نفس يوم التقييم.</li></ol><div class="cta-in"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a><a class="cb" href="#callback">أو خلنا نتصل عليك</a></div></div></section>
