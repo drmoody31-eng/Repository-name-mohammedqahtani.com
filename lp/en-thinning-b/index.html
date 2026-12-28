@@ -15,95 +15,79 @@
 <script src="/assets/tracking.js" defer></script>
 <script src="/assets/ad-pixels.js" defer></script>
 <style>
-:root{
-  --bg:#FAFAF7; --light-bg:#F3F1EC; --line:#E8E4DD;
-  --text:#1A1A1A; --text-muted:#6B6B6B;
-  --accent:#C9A96E; --accent-deep:#B8945A; --whatsapp:#25D366;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+:root{--bg:#FAFAF7;--light-bg:#F3F1EC;--line:#E8E4DD;--text:#1A1A1A;--text-muted:#5E5A54;--accent:#C9A96E;--accent-deep:#8B7355;--whatsapp:#1F7A4D}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
 body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
-h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.35}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.4}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-
 /* Header */
 .top{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--text)}
 .brand small{display:block;font-family:'Inter',system-ui,sans-serif;font-size:12px;color:var(--text-muted);margin-top:-4px}
 .top .btn{padding:9px 16px;font-size:14px}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--whatsapp);color:#fff;font-weight:700;font-size:17px;padding:15px 30px;border-radius:40px;text-decoration:none;box-shadow:0 6px 18px rgba(37,211,102,.28);transition:transform .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--whatsapp);color:#fff;font-weight:700;font-size:17px;padding:15px 30px;border-radius:40px;text-align:center;text-decoration:none;box-shadow:0 8px 22px rgba(31,122,77,.28);transition:transform .2s}
 .btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .btn svg{width:22px;height:22px;fill:#fff}
-
-/* Hero */
-.hero{padding:40px 0 48px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero h1{font-size:38px;margin-bottom:14px}
-.hero h1 span{color:var(--accent-deep)}
-.hero p{font-size:18px;color:#3a3a3a;margin-bottom:26px}
-.hero .note{font-size:14px;color:var(--text-muted);margin-top:12px}
-.hero img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
-
-/* Sections */
-section.block{padding:48px 0;border-top:1px solid var(--line)}
-section.alt{background:var(--light-bg)}
-.block h2{font-size:30px;margin-bottom:14px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.two img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
-.check{list-style:none;margin-top:10px}
-.check li{position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line)}
-.check li:last-child{border-bottom:0}
-.check li::before{content:"";position:absolute;left:0;top:16px;width:24px;height:24px;border-radius:50%;background:var(--accent);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/16px no-repeat, linear-gradient(#000,#000);
-  -webkit-mask-composite:xor;mask-composite:exclude}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-.step b{display:block;font-size:18px;margin-bottom:6px;color:var(--accent-deep)}
-.step p{font-size:15.5px;color:#444}
-
-/* Doctor */
-.doc{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
-.doc img{width:200px;height:240px;object-fit:cover;object-position:top;border-radius:16px;background:#eee}
-.doc h2{margin-bottom:6px}
-.doc .role{color:var(--accent-deep);font-weight:700;margin-bottom:10px}
-.doc .where{margin-top:12px;color:var(--text-muted);font-size:15px}
-
-/* Final CTA */
-.final{text-align:center;padding:56px 0 70px}
-.final h2{font-size:32px;margin-bottom:10px}
-.final p{color:#444;margin-bottom:24px}
-
-footer{border-top:1px solid var(--line);padding:24px 0 90px;text-align:center;font-size:13px;color:var(--text-muted)}
-footer a{color:var(--text-muted)}
-
-/* Sticky WhatsApp on mobile */
+main .btn{width:100%;min-height:56px}
+footer{padding:20px 0 40px;text-align:center;font-size:13px;line-height:1.7;color:var(--text-muted)}
+footer .wrap{max-width:600px}
 .sticky-wa{display:none}
-
 @media (max-width:820px){
   body{font-size:16.5px}
-  .hero{padding:22px 0 36px}
-  .hero .wrap,.two{grid-template-columns:minmax(0,1fr);gap:22px}
-  .hero img{order:-1;aspect-ratio:16/9}
-  .hero h1{font-size:30px}
-  .block h2,.final h2{font-size:26px}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .doc{grid-template-columns:minmax(0,1fr);text-align:center}
-  .doc img{margin:0 auto}
   .top .btn{display:none}
-  .sticky-wa{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:90;justify-content:center;gap:8px;align-items:center;
-    background:var(--whatsapp);color:#fff;font-weight:700;font-size:17px;padding:15px;text-decoration:none;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+  .sticky-wa{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:90;justify-content:center;gap:8px;align-items:center;isolation:isolate;background:#FAFAF7;border-top:1px solid #DACDB4;color:#fff;font-weight:700;font-size:17px;line-height:1.4;text-decoration:none;padding:24px 28px calc(24px + env(safe-area-inset-bottom))}
+  .sticky-wa::before{content:"";position:absolute;z-index:-1;inset:10px 16px calc(10px + env(safe-area-inset-bottom));border-radius:999px;background:var(--whatsapp)}
   .sticky-wa svg{width:22px;height:22px;fill:#fff}
+  footer{padding-bottom:100px}
 }
-/* ===== test version: opening ===== */
-:root{--whatsapp:#1F7A4D;--accent-deep:#8B7355}
-.btn{justify-content:center;text-align:center;box-shadow:0 8px 22px rgba(31,122,77,.28)}
-.btn:focus-visible,.more>summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-
-/* before-and-after card */
+/* ===== SHORT PAGE, 28 Dec 2026: photo, one sentence, who am I, what can I do, photo of the doctor, book ===== */
+.col{width:100%;max-width:596px;margin-inline:auto;padding-inline:18px}
+.nb{white-space:nowrap}
+.open{padding-block:14px 28px}
+.open h1{text-wrap:balance}
+/* one picture */
+.pic{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#2A2724;box-shadow:0 18px 44px rgba(60,46,24,.2)}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.pic figcaption{position:absolute;bottom:12px;inset-inline-start:12px;padding:3px 12px;border-radius:999px;background:rgba(21,21,21,.72);color:#fff;font-size:12.5px;line-height:1.6}
+/* who am I, what can I do */
+.me{padding-block:30px 34px}
+.me h2,.book h2{font-size:clamp(25px,6.8vw,31px);line-height:1.35;margin-bottom:10px}
+.me h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--accent);margin-bottom:12px}
+.me p{font-size:17.5px;line-height:1.7;text-wrap:pretty}
+.me h2+ul{margin-top:14px}
+.me p+h2{margin-top:26px}
+.can{list-style:none;padding:4px 18px;background:#fff;border:1px solid #E3D8C4;border-radius:16px;box-shadow:0 14px 34px rgba(70,52,22,.08)}
+.can li{position:relative;padding-block:12px;padding-inline-start:40px;font-size:16.5px;font-weight:500;line-height:1.6;text-wrap:pretty}
+.can li+li{border-top:1px solid var(--line)}
+.can li::before{content:"";position:absolute;inset-inline-start:0;top:12px;width:27px;height:27px;border-radius:50%;background:#1E1C1A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat}
+/* the doctor, then book */
+.book{padding-block:28px 32px;background:#1E1C1A;color:#FAFAF7}
+.face{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#2A2724;box-shadow:0 0 0 1px rgba(201,169,110,.55),0 24px 54px rgba(0,0,0,.4)}
+.face img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.face figcaption{position:absolute;inset:auto 0 0;padding:92px 20px 18px;background:linear-gradient(0deg,rgba(18,17,15,.95) 0,rgba(18,17,15,.84) 48%,rgba(18,17,15,0) 100%);color:#F1ECE2;font-size:15px;line-height:1.65}
+.face figcaption b{display:block;color:#fff;line-height:1.4;margin-bottom:4px}
+.face figcaption span{display:block}
+.face figcaption .cr{color:#E2C58B;font-weight:500}
+.face figcaption i{font-style:normal;white-space:nowrap}
+.book h2{margin:26px 0 0;text-align:center;color:#fff}
+/* more information, footer */
+.info{padding-block:18px 14px;border-bottom:1px solid var(--line)}
+.info p{font-size:15px;line-height:1.5;color:var(--muted,var(--text-muted))}
+.info b{color:var(--text);font-weight:700;margin-inline-end:8px}
+.info a{display:inline-block;padding-block:8px;margin-inline-end:14px;color:#75603F;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;white-space:nowrap}
+.info a:focus-visible,.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media(min-width:700px){.open{padding-block:40px 48px}.me{padding-block:48px 52px}.book{padding-block:48px 52px}}
+.act{margin-top:18px;text-align:center}
+.act .note{margin-top:10px;font-size:14px;line-height:1.6;color:var(--text-muted)}
+.book .act .note{color:#CFC7BA}
+.book .act{margin-top:22px}
+.book h2+.act{margin-top:14px}
+.face figcaption b{font-family:'Playfair Display',Georgia,serif;font-size:25px}
+.me p,.can li{font-size:16.5px}
+.face figcaption{font-size:14px}
 .ba{margin:0 auto;width:100%;max-width:540px}
 .ba-pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;overflow:hidden;border-radius:16px;background:var(--accent);
   box-shadow:0 0 0 1px rgba(201,169,110,.6),0 26px 60px rgba(0,0,0,.5)}
@@ -116,52 +100,24 @@ footer a{color:var(--text-muted)}
 .ba-go{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;background:#151515;border:1.5px solid var(--accent);color:var(--accent)}
 .ba-go svg{width:18px;height:18px;display:block}
 [dir=rtl] .ba-go svg{transform:scaleX(-1)}
-.ba figcaption{margin-top:16px;color:#D9D3C8;font-size:15.5px;line-height:1.6}
-.ba figcaption b{display:block;color:#fff;font-size:18px;line-height:1.5}
-.ba-cap{display:block;border-inline-start:2px solid var(--accent);padding-inline-start:12px}
-.ba-note{display:block;margin-top:12px;font-size:13.5px;color:#BDB5A8}
-@media (max-width:600px){main .btn{width:100%;min-height:56px}}
-
-/* one corner radius for cards and pictures, pills for buttons */
-.two img,.doc img,.step{border-radius:16px}
-.check li::before{background:var(--accent-deep)}
-
-/* fixed WhatsApp bar: solid bar, green pill inside */
-@media (max-width:820px){
-  .sticky-wa{isolation:isolate;background:#FAFAF7;border-top:1px solid #DACDB4;box-shadow:none;line-height:1.4;padding:24px 28px calc(24px + env(safe-area-inset-bottom))}
-  .sticky-wa::before{content:"";position:absolute;z-index:-1;inset:10px 16px calc(10px + env(safe-area-inset-bottom));border-radius:999px;background:var(--whatsapp)}
-  footer{padding-bottom:104px}
-}
-
-/* "the change": dark, the result is the picture */
-.chg{background:radial-gradient(80% 46% at 50% 46%,rgba(201,169,110,.22),rgba(201,169,110,0) 72%),linear-gradient(180deg,#151515,#1E1C1A);color:#FAFAF7;padding:26px 0 40px;overflow:hidden}
-.chg .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.chg h1{font-size:clamp(36px,10.4vw,46px);line-height:1.2;color:#fff;text-wrap:balance}
+.ba{max-width:none}
+.ba figcaption{margin-top:14px;color:#D9D3C8;font-size:15px;line-height:1.55}
+.ba figcaption b{color:#fff;font-size:16.5px}
+.ba-note{display:block;margin-top:4px;font-size:13px;line-height:1.55;color:#C6BEB1}
+.chg{background:radial-gradient(90% 50% at 50% 34%,rgba(201,169,110,.22),rgba(201,169,110,0) 72%),linear-gradient(180deg,#151515,#1E1C1A);color:#FAFAF7}
+.chg h1{margin-top:16px;line-height:1.25;color:#fff}
 .chg h1 span{color:var(--accent)}
-.chg-head p{margin-top:12px;font-size:17px;line-height:1.65;color:#D9D3C8;text-wrap:pretty}
-.chg-act{text-align:center}
-.chg-act .btn{width:100%;max-width:540px;min-height:56px}
-.chg-act .note{margin-top:12px;font-size:14px;color:#CFC7BA}
-@media (min-width:821px){
-  .chg{padding:64px 0 72px}
-  .chg .wrap{grid-template-columns:minmax(0,1fr) minmax(0,480px);grid-template-rows:auto 1fr;gap:28px 64px}
-  .chg-head{align-self:end;padding-top:48px}
-  .chg h1{font-size:60px}
-  .chg-head p{font-size:19px;max-width:40ch}
-  .chg .ba{grid-column:2;grid-row:1/span 2}
-  .chg-act{text-align:start}
-  .chg-act .btn{width:auto}
-}
+.chg p{margin-top:8px;font-size:17px;line-height:1.65;color:#D9D3C8;text-wrap:pretty}
+.chg .act .note{color:#CFC7BA}
 @media (prefers-reduced-motion:no-preference){
-  .chg-head,.chg .ba,.chg-act{animation:rise .45s ease-out both}
-  .chg .ba{animation-delay:.08s}
-  .chg-act{animation-delay:.16s}
-  .chg .ba-after img{animation:wipe .5s .3s ease-in-out both}
-  [dir=rtl] .chg .ba-after img{animation-name:wipe-rtl}
+  .chg h1,.chg p{animation:rise .45s ease-out both}
+  .ba-after img{animation:wipe .5s .3s ease-in-out both}
+  [dir=rtl] .ba-after img{animation-name:wipe-rtl}
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes wipe-rtl{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.chg h1{font-size:clamp(28px,9.2vw,46px)}
 </style>
 </head>
 <body>
@@ -174,92 +130,45 @@ footer a{color:var(--text-muted)}
 </header>
 
 <main>
-  <section class="chg">
-    <div class="wrap">
-      <div class="chg-head">
-        <h1>Want this <span>change?</span></h1>
-        <p>A real case from the clinic. Precise diagnosis, then a plan and commitment.</p>
-      </div>
-      <figure class="ba">
+<section class="open chg"><div class="col">
+<figure class="ba">
         <div class="ba-pair">
           <div class="ba-shot"><img src="/assets/ba-c1-0.webp" alt="Before treatment, female case" width="900" height="988" fetchpriority="high"><span class="ba-tag">Before</span></div>
           <div class="ba-shot ba-after"><img src="/assets/ba-c1-1.webp" alt="After treatment, female case" width="589" height="676"><span class="ba-tag">After</span></div>
           <span class="ba-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
         </div>
-        <figcaption><span class="ba-cap"><b>Female case</b>Measured, standardized follow-up</span><small class="ba-note">* Results vary from person to person depending on condition and adherence.</small></figcaption>
+        <figcaption><b>Female case</b>Measured, standardized follow-up<small class="ba-note">* Results vary from person to person depending on condition and adherence.</small></figcaption>
       </figure>
-      <div class="chg-act">
+<h1 class="nb">Want this <span>change?</span></h1>
+<div class="act">
+        <a class="btn" href="https://wa.me/966500098821?text=Hello%2C%20I%20found%20you%20through%20the%20hair%20thinning%20page%20and%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+          Book via WhatsApp
+        </a>
+        </div>
+</div></section>
+<section class="me"><div class="col">
+<h2>Who am I?</h2>
+<p>I'm Dr. Mohammed AlQahtani, Hair Consultant. Saudi Board and Canadian Fellowship. I see many women with hair thinning and shedding at my clinic in Riyadh.</p>
+<h2>What can I do for you?</h2>
+<ul class="can"><li>I examine your scalp under magnification and find the cause.</li><li>I ask for targeted blood tests when needed: iron, vitamin D, thyroid and hormones.</li><li>I give you a plan that fits you, with regular follow-up.</li></ul>
+</div></section>
+<section class="book"><div class="col">
+<figure class="face"><img src="/dr-mohammed.jpg" alt="Dr. Mohammed AlQahtani" width="1178" height="2301" loading="lazy"><figcaption><b>Dr. Mohammed AlQahtani</b><span class="cr"><i>Hair Consultant</i> · <i>Saudi Board</i> · <i>Canadian Fellowship</i></span><span>📍 Noya Clinic, Al Nakheel, Riyadh</span></figcaption></figure>
+<div class="act">
         <a class="btn" href="https://wa.me/966500098821?text=Hello%2C%20I%20found%20you%20through%20the%20hair%20thinning%20page%20and%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
           Book via WhatsApp
         </a>
         <div class="note">Consultations in English · We reply during clinic hours</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap two">
-      <div>
-        <h2>Why does it happen?</h2>
-        <p>The most common cause is female pattern (hereditary) thinning: the part gets wider and more scalp shows on top, especially under bright light.</p>
-        <p style="margin-top:10px">Heavy shedding is often triggered 2–3 months after stress, illness, a strict diet or fast weight loss, or childbirth. Low iron or vitamin D, thyroid or hormonal changes can also play a part. Each cause needs a different treatment, so <b>diagnosis comes first</b>.</p>
-      </div>
-      <img src="/assets/img/hair/thinning-part.webp?v=2" alt="A wider hair part at the top of the head" width="960" height="720" loading="lazy">
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <h2>When should you see a specialist?</h2>
-      <ul class="check">
-          <li>Shedding has lasted more than 3 months</li>
-          <li>Shedding is heavy and isn't slowing down</li>
-          <li>Your part looks wider, or your scalp shows more under light</li>
-          <li>Your ponytail feels thinner than before, or thinning runs in your family</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap">
-      <h2>What happens at the clinic?</h2>
-      <div class="steps">
-        <div class="step"><b>1. Scalp examination</b><p>We examine your scalp and hair follicles under magnification to find the exact type of hair loss.</p></div>
-        <div class="step"><b>2. Targeted tests</b><p>We check iron, vitamin D, thyroid and hormones, because a deficiency can keep shedding going.</p></div>
-        <div class="step"><b>3. A plan that fits you</b><p>Treatment matched to your diagnosis, with in-clinic sessions if needed and regular follow-up.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap doc">
-      <img src="/dr-mohammed.jpg" alt="Dr. Mohammed AlQahtani" width="200" height="240" loading="lazy">
-      <div>
-        <h2>Dr. Mohammed AlQahtani</h2>
-        <div class="role">Hair Consultant · Saudi Board · Canadian Fellowship</div>
-        <p>Sees many women with hair thinning and shedding at his clinic in Riyadh, and makes sure you understand the cause before any treatment starts.</p>
-        <div class="where">📍 Noya Clinic, Al Nakheel, Riyadh</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="final alt">
-    <div class="wrap">
-      <h2>You don't have to figure it out alone</h2>
-      <p>Message us on WhatsApp and we'll arrange your appointment at the clinic.</p>
-      <a class="btn" href="https://wa.me/966500098821?text=Hello%2C%20I%20found%20you%20through%20the%20hair%20thinning%20page%20and%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-          Book via WhatsApp
-        </a>
-    </div>
-  </section>
+        </div>
+</div></section>
+<section class="info"><div class="col"><p><b>Want more detail?</b><a href="/en/conditions/womens-hair-loss-riyadh/">Read the full article</a></p></div></section>
 </main>
 
 <footer>
   <div class="wrap">
     This page is for general information and does not replace a medical consultation. Images are illustrative, except the before and after pictures.
-    · <a href="/en/conditions/womens-hair-loss-riyadh/">Read the full article</a>
   </div>
 </footer>
 

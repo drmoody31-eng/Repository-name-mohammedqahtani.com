@@ -20,170 +20,89 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm doctor explaining to a friend, in Saudi dialect
-   IDEA: the site's editorial cream-and-gold page, one concern per page
-   PICTURE: one illustrative Higgsfield portrait (assets/img/aesthetics/<page>.webp), not a result photo; real before-and-after photos go only in the BEFORE-AFTER SLOT
-   COLOUR and TYPE: site tokens (#FAFAF7, #C9A96E); Aref Ruqaa + Tajawal
-   LAYOUT: hero, four facts, what it is, who it suits, what to expect, FAQ, one fixed WhatsApp button */
-
 :root{--bg:#FAFAF7;--light:#F3F1EC;--line:#E8E4DD;--text:#1A1A1A;--muted:#5E5A54;--accent:#C9A96E;--deep:#8B7355;--wa:#1F7A4D;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:17px/1.8 'Tajawal',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:96px}
-h1,h2,h3{font-family:'Tajawal',sans-serif;font-weight:700;letter-spacing:0;line-height:1.35;text-wrap:balance}
-a{color:var(--deep)}
+body{background:var(--bg);color:var(--text);font:17px/1.8 'Tajawal',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:88px}
+h1,h2{font-family:'Tajawal',sans-serif;font-weight:700;letter-spacing:0;line-height:1.35}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
 header.top{border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;flex-wrap:wrap}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
 .brand{color:var(--text);text-decoration:none;line-height:1.3}
 .brand b{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:22px;display:block}
 .brand span{font-size:14px;color:var(--muted)}
 .cred{font-size:13px;color:var(--muted)}
-.hero{padding-block:clamp(36px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero h1{color:var(--accent);font-size:clamp(31px,4.4vw,46px);margin-bottom:18px}
-.hero p{font-size:clamp(17px,1.6vw,19px);max-width:62ch}
-.motif{width:100%;max-width:320px;justify-self:center;color:var(--accent)}.hero-img{margin:0;justify-self:center;width:100%;max-width:340px}.hero-img img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#EFEBE3}.hero-img figcaption{font-size:12px;color:#8A8A84;margin-top:6px;text-align:center}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);background:var(--light)}
-.facts div{padding:18px 16px;border-inline-start:1px solid var(--line)}
-.facts div:first-child{border-inline-start:0}
-.facts dt{font-size:13px;color:var(--muted)}
-.facts dd{font-size:18px;font-weight:500;white-space:nowrap}
-section.band{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
-section.band:nth-of-type(even){background:var(--light)}
-h2{font-size:clamp(24px,2.6vw,29px);margin-bottom:18px}
-h3{font-size:20px;margin:22px 0 10px;color:var(--deep)}
-.prose p{max-width:68ch;margin-bottom:12px}
-.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.areas span{border:1px solid var(--accent);border-radius:2px;padding:4px 14px;font-size:15px}
-ul.dots{list-style:none;max-width:68ch}
-ul.dots li{position:relative;padding-inline-start:22px;margin-bottom:10px}
-ul.dots li::before{content:"";position:absolute;inset-inline-start:2px;top:.75em;width:7px;height:7px;background:var(--accent);border-radius:50%}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-.two .no li::before{background:transparent;border:1px solid var(--deep)}
-ol.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-ol.steps li{counter-increment:s;border-top:1px solid var(--accent);padding-top:14px}
-ol.steps li::before{content:counter(s,arabic-indic);font-family:'Tajawal',sans-serif;font-weight:700;color:var(--accent);font-size:26px;line-height:1;display:block;margin-bottom:6px}
-ol.steps b{display:block;font-size:18px;margin-bottom:4px}
-details{border-bottom:1px solid var(--line);max-width:760px}
-summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:500;font-size:18px;display:flex;justify-content:space-between;gap:16px;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{padding-bottom:16px;max-width:68ch;color:var(--muted)}
-.note{font-size:14px;color:var(--muted);max-width:70ch}
-footer{padding-block:32px 40px}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:14px}
-footer nav a{text-decoration:none}
-.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(250,250,247,.97);border-top:1px solid var(--line);z-index:10;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom))}
+.note{font-size:14px;color:var(--muted);line-height:1.7}
+footer{padding-block:14px 18px}
+footer .note{max-width:560px;margin-inline:auto}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#FAFAF7;border-top:1px solid var(--line);z-index:10;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
 .bar small{color:var(--muted);font-size:14px}
-.wa{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:12px 26px;border-radius:2px;min-height:48px;white-space:nowrap}
+.bar .acts{display:flex;gap:8px;align-items:center}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:12px 26px;border-radius:14px;min-height:48px;white-space:nowrap}
 .wa:hover{background:#17603c}
 .wa:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wa svg{width:22px;height:22px}
-.lead-form{max-width:520px;display:grid;gap:14px}
-.lead-form label{display:grid;gap:6px;font-weight:500}
-.lead-form input,.lead-form select{font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--text);min-height:48px;width:100%}
-.lead-form input:focus,.lead-form select:focus{outline:2px solid var(--accent);outline-offset:1px}
-.lead-form button{font:inherit;font-weight:700;font-size:18px;background:transparent;color:var(--text);border:1px solid var(--accent);border-radius:2px;padding:12px 28px;min-height:48px;cursor:pointer;justify-self:start}
-.lead-form button:hover{background:var(--accent);color:#fff}
-.lead-form .err{color:#9a3b2e;font-size:14px;min-height:1em}
-.lead-form small{color:var(--muted);font-size:14px}
-.ba-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:14px}.ba-grid img{width:100%;height:auto;display:block;border:1px solid var(--line)}
-.thanks{display:none;border:1px solid var(--accent);border-radius:2px;padding:18px;max-width:520px}
-.bar .acts{display:flex;gap:8px;align-items:center}
-.call{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--text);color:var(--text);text-decoration:none;font-weight:700;font-size:17px;padding:11px 18px;border-radius:2px;min-height:48px;white-space:nowrap;background:var(--bg)}
+.call{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--text);color:var(--text);text-decoration:none;font-weight:700;font-size:17px;padding:11px 18px;border-radius:14px;min-height:48px;white-space:nowrap;background:var(--bg)}
 .call svg{width:20px;height:20px}
-.cb{color:var(--deep);font-size:15px;white-space:nowrap}
-@media(max-width:820px){.facts dd{white-space:normal;font-size:16px}ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-inline-start:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:600px){.hero-img{max-width:none;order:-1}.hero-img img{aspect-ratio:16/11;object-position:center 22%}.hero{grid-template-columns:1fr;gap:8px}.motif{max-width:130px;order:-1;justify-self:start}.two{grid-template-columns:1fr;gap:8px}ol.steps{grid-template-columns:1fr}.bar small{display:none}.bar .wrap{justify-content:center}.bar .acts{width:100%}.wa{flex:1;justify-content:center;padding-inline:14px}.call{padding-inline:14px}.cb{display:none}.cred{display:none}}
-.offer{list-style:none;max-width:760px;display:grid;gap:12px;counter-reset:o}
-.offer li{position:relative;background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--accent);padding:14px 18px;border-radius:2px}
-.offer b{color:var(--deep)}
-.cta-in{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.cta-in .wa{font-size:17px}
-.vid{display:block;width:100%;max-width:360px;aspect-ratio:9/16;background:#000;border-radius:10px}
-.who{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px;align-items:center}
-.who img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 15%;border-radius:12px;background:#EFEBE3}
-@media(max-width:600px){.who{grid-template-columns:1fr;gap:12px}.who img{max-width:200px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* ===== REWORK 27 Dec 2026: shared by the five versions ===== */
-.wa,.call,.lead-form button,.lead-form input,.lead-form select,.thanks,.offer li{border-radius:14px}
-.offer li{padding:16px 20px}
-.lead-form button:hover{color:#151515}
-.bar{background:#FAFAF7}
-/* facts as four rounded tiles */
-.facts.wrap{width:calc(100% - 2*max(5vw,18px));max-width:972px;margin-block:28px;gap:10px;border:0;background:none}
-.facts.wrap div:nth-child(n){padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
-/* questions as rounded cards */
-#questions details{margin-bottom:10px;padding-inline:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.areas span{border-radius:999px;padding:6px 16px}
-summary::after,ol.steps li::before{color:var(--deep)}
-.cb{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:600px){
-.bar .cb,.cta-in .cb{display:none}
-.cta-in .wa{flex:1 1 100%}
-/* the doctor: small square photo beside the heading and first line, the rest of the text under them, in one card */
-.wrap.who{grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:start;margin-inline:max(5vw,18px);padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px}
-.who img{grid-row:1/3;grid-column:1;width:104px;height:104px;aspect-ratio:1;object-position:center 12%;border-radius:14px}
-.who .prose{display:contents}
-.who h2,.who .prose p{grid-column:2}
-.who h2{margin-bottom:4px}
-.who .prose p:nth-of-type(n+2){grid-column:1/-1}
-.who .prose p:last-child{margin-bottom:0}
-}
-[hidden]{display:none!important}
+@media(max-width:600px){.bar small,.cred{display:none}.bar .wrap{justify-content:center}.bar .acts{width:100%}.wa{flex:1;justify-content:center;padding-inline:14px}.call{padding-inline:14px}}
+/* ===== SHORT PAGE, 28 Dec 2026: photo, one sentence, who am I, what can I do, photo of the doctor, book ===== */
+.col{width:100%;max-width:596px;margin-inline:auto;padding-inline:18px}
+.nb{white-space:nowrap}
+.open{padding-block:14px 28px}
+.open h1{text-wrap:balance}
+/* one picture */
+.pic{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#2A2724;box-shadow:0 18px 44px rgba(60,46,24,.2)}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.pic figcaption{position:absolute;bottom:12px;inset-inline-start:12px;padding:3px 12px;border-radius:999px;background:rgba(21,21,21,.72);color:#fff;font-size:12.5px;line-height:1.6}
+/* who am I, what can I do */
+.me{padding-block:30px 34px}
+.me h2,.book h2{font-size:clamp(25px,6.8vw,31px);line-height:1.35;margin-bottom:10px}
+.me h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--accent);margin-bottom:12px}
+.me p{font-size:17.5px;line-height:1.7;text-wrap:pretty}
+.me h2+ul{margin-top:14px}
+.me p+h2{margin-top:26px}
+.can{list-style:none;padding:4px 18px;background:#fff;border:1px solid #E3D8C4;border-radius:16px;box-shadow:0 14px 34px rgba(70,52,22,.08)}
+.can li{position:relative;padding-block:12px;padding-inline-start:40px;font-size:16.5px;font-weight:500;line-height:1.6;text-wrap:pretty}
+.can li+li{border-top:1px solid var(--line)}
+.can li::before{content:"";position:absolute;inset-inline-start:0;top:12px;width:27px;height:27px;border-radius:50%;background:#1E1C1A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat}
+/* the doctor, then book */
+.book{padding-block:28px 32px;background:#1E1C1A;color:#FAFAF7}
+.face{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#2A2724;box-shadow:0 0 0 1px rgba(201,169,110,.55),0 24px 54px rgba(0,0,0,.4)}
+.face img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.face figcaption{position:absolute;inset:auto 0 0;padding:92px 20px 18px;background:linear-gradient(0deg,rgba(18,17,15,.95) 0,rgba(18,17,15,.84) 48%,rgba(18,17,15,0) 100%);color:#F1ECE2;font-size:15px;line-height:1.65}
+.face figcaption b{display:block;color:#fff;line-height:1.4;margin-bottom:4px}
+.face figcaption span{display:block}
+.face figcaption .cr{color:#E2C58B;font-weight:500}
+.face figcaption i{font-style:normal;white-space:nowrap}
+.book h2{margin:26px 0 0;text-align:center;color:#fff}
+/* more information, footer */
+.info{padding-block:18px 14px;border-bottom:1px solid var(--line)}
+.info p{font-size:15px;line-height:1.5;color:var(--muted,var(--text-muted))}
+.info b{color:var(--text);font-weight:700;margin-inline-end:8px}
+.info a{display:inline-block;padding-block:8px;margin-inline-end:14px;color:#75603F;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;white-space:nowrap}
+.info a:focus-visible,.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media(min-width:700px){.open{padding-block:40px 48px}.me{padding-block:48px 52px}.book{padding-block:48px 52px}}
 .go{display:flex;margin-top:20px}
 .go .wa{flex:1;justify-content:center;min-height:56px;padding:12px 18px;font-size:18px}
 .go .wa::before{content:"";flex:none;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z'/%3E%3C/svg%3E") center/contain no-repeat}
-@media(min-width:601px){.go .wa{max-width:420px}}
-/* before-and-after card */
+.go .wa{width:100%;max-width:none}
+.face figcaption b{font-family:'Aref Ruqaa',serif;font-size:30px}
 .ba{margin:0}
 .pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;border-radius:16px;overflow:hidden;background:var(--accent)}
 .pair::after{content:"";position:absolute;left:50%;bottom:14px;width:38px;height:38px;margin-left:-19px;border-radius:50%;border:1px solid var(--accent);background:#151515 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center/20px no-repeat}
 .shot{position:relative;overflow:hidden;aspect-ratio:3/4;background:#2A2724}
 .shot img{position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-/* the woman's after picture has a glove at its left edge: held to the right, the left 14% falls outside the frame */
 .woman .aft img{object-position:100% 35%;transform:scale(1.04);transform-origin:100% 35%}
-/* the man's pictures end in a grey privacy strip: held to the top and slightly enlarged, the strip falls outside the frame */
-.man .shot{aspect-ratio:4/3}
-.man .shot img{object-position:center top;transform-origin:top center}
-.man .bef img{transform:scale(1.02)}
-.man .aft img{transform:scale(1.09)}
-.man .pill{top:8px;inset-inline-start:8px;padding:2px 11px;font-size:14px}
-.man .pair::after{bottom:8px;width:32px;height:32px;margin-left:-16px;background-size:17px}
 .pill{position:absolute;top:12px;inset-inline-start:12px;padding:5px 15px;border-radius:999px;background:rgba(21,21,21,.86);color:#fff;font-size:15px;font-weight:700;line-height:1.5}
 .aft .pill{background:var(--accent);color:#151515}
-.ba figcaption,.capt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:14px;line-height:1.6}
-.ba figcaption b,.capt b{font-size:18px}
-.ba figcaption span,.capt span{font-size:15px;color:var(--muted)}
-.ba+.ba{margin-top:28px}
-.disc{font-size:14px;line-height:1.7;color:var(--muted);margin-top:14px}
-.tabs{display:flex;gap:4px;padding:4px;margin-bottom:14px;border-radius:14px;border:1px solid var(--line);background:#fff}
-.tab{flex:1;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:16px;font-weight:700;line-height:1.4;cursor:pointer}
-.tab[aria-selected="true"]{background:#1E1C1A;color:#FAFAF7}
-.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* results section */
-.res{background:#151515;color:#FAFAF7;padding-block:clamp(44px,6vw,80px)}
-.res .wrap{max-width:760px}
-.res h2{font-size:clamp(30px,8vw,42px);margin-bottom:20px;color:#FAFAF7}
-.res h2::after,.rule::after{content:"";display:block;width:56px;height:2px;margin-top:14px;background:var(--accent)}
-.res .disc,.res .ba figcaption span,.dark .disc,.dark .ba figcaption span{color:#BDB6AA}
-.res .tabs,.dark .tabs{background:#1E1C1A;border-color:#4A4238}
-.res .tab,.dark .tab{color:#D8D2C7}
-.res .tab[aria-selected="true"],.dark .tab[aria-selected="true"]{background:var(--accent);color:#151515}
-/* the first visit: one charcoal band lower down */
-section.band.night:nth-of-type(n){background:#1E1C1A;color:#FAFAF7;border-bottom-color:#1E1C1A}
-.night .offer li{background:#2A2723;border:1px solid #8B7355}
-.night .offer b,.night .cb{color:var(--accent)}
+.ba figcaption{margin-top:12px;font-size:15px;line-height:1.6;color:var(--muted)}
+.ba .disc{display:block;margin-top:2px;font-size:13px;line-height:1.6}
 @media(prefers-reduced-motion:no-preference){
-.rise{animation:rise .45s ease-out both}.r2{animation-delay:.08s}.r3{animation-delay:.16s}
+.rise{animation:rise .45s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pair .aft{animation:wipe .5s cubic-bezier(.4,0,.2,1) .3s both}
 @keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 }
-/* ===== VERSION E: the doctor (magazine cover) ===== */
 .v-e{position:relative}
 .v-e header.top{position:absolute;z-index:2;top:0;inset-inline:0;border-bottom:0;color:#FAFAF7}
 .v-e .brand{color:#FAFAF7}
@@ -197,26 +116,21 @@ section.band.night:nth-of-type(n){background:#1E1C1A;color:#FAFAF7;border-bottom
 .cover h1{font-size:clamp(30px,8.4vw,42px);line-height:1.25;margin-bottom:14px}
 .badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .badges li{border:1px solid var(--accent);border-radius:999px;padding:4px 13px;font-size:14px;font-weight:500;line-height:1.6;background:rgba(21,21,21,.5)}
-.quote{padding-block:44px 48px}
-.quote .wrap{max-width:760px}
-.quote svg{display:block;width:52px;height:40px;color:var(--accent);margin-bottom:12px}
-.quote blockquote{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(30px,8.4vw,44px);line-height:1.6;text-wrap:balance}
-.quote .say{font-size:19px;line-height:1.75;color:var(--muted);margin-top:14px}
-/* results on paper, framed like a magazine page */
-.res.paper{background:#F3EDE1;color:#1A1A1A;border-block:1px solid #E0D5BF}
-.res.paper h2{color:#1A1A1A}
-.res.paper .disc,.res.paper .ba figcaption span{color:#57524B}
-.res.paper .tabs{background:#fff;border-color:#D9CCB2}
-.res.paper .tab{color:#57524B}
-.res.paper .tab[aria-selected="true"]{background:#1E1C1A;color:#FAFAF7}
-@media(min-width:820px){
-.cover{min-height:min(78vh,760px);align-items:center}
-.cover img{inset-inline-start:auto;inset-inline-end:0;width:46%}
-.cover::before{background:linear-gradient(180deg,rgba(21,21,21,.82) 0,rgba(21,21,21,.6) 80px,rgba(21,21,21,0) 170px)}
-.cover .wrap{padding-block:110px 60px}
-.cover .kick,.badges{max-width:46%}
-.cover h1{max-width:52%;font-size:clamp(36px,3.9vw,50px)}
-.quote{padding-block:72px}
+/* VERSION E: the doctor on the cover; his patient's result further down */
+.cover{min-height:max(440px,66vh);min-height:max(440px,66svh)}
+.first{padding-block:4px 30px;background:#151515}
+.first .go{margin-top:0}
+.paper{padding-block:30px 34px;background:#F3EDE1;border-block:1px solid #E0D5BF}
+.paper h2{font-size:clamp(25px,6.8vw,31px);margin-bottom:14px}
+.paper .pair{box-shadow:0 18px 44px rgba(60,46,24,.22)}
+.paper .ba figcaption{color:#57524B}
+.paper .go{margin-top:20px}
+@media(min-width:700px){
+.v-e header.top{position:static;background:#151515}
+.cover{max-width:560px;margin:0 auto;min-height:640px;border-radius:16px}
+.cover .wrap{padding-inline:32px}
+.stage{background:#151515;padding-top:28px}
+.first{padding-block:20px 48px}
 }
 </style>
 </head>
@@ -226,82 +140,33 @@ section.band.night:nth-of-type(n){background:#1E1C1A;color:#FAFAF7;border-bottom
   <span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="cred">البورد السعودي · زمالة كندية</span><a href="/en/" hreflang="en" lang="en" style="font-size:14px;font-weight:700;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:20px;padding:4px 12px;line-height:1.4">EN</a></span>
 </div></header>
 <main>
+<div class="stage">
 <div class="cover"><img src="/assets/dr-mohammed-lp.jpg" alt="د. محمد القحطاني" width="900" height="1758" fetchpriority="high" decoding="async">
 <div class="wrap"><p class="kick rise">استشاري الشعر</p>
 <h1 class="rise r2">د. محمد القحطاني<br>
 <span style="white-space:nowrap">يفحص شعرك بنفسه</span></h1>
 <ul class="badges rise r3"><li>البورد السعودي</li><li>زمالة كندية</li><li>عيادة نويا، الرياض</li></ul></div></div>
-<div class="quote"><div class="wrap"><svg viewBox="0 0 52 40" aria-hidden="true"><path fill="currentColor" d="M0 40V22C0 9 7 2 20 0l2 7C15 9 11 13 11 19h11v21zM29 40V22C29 9 36 2 49 0l2 7c-7 2-11 6-11 12h11v21z"/></svg>
-<blockquote>نفس الطبيب يفحصك ويشرح لك ويسوي الجلسة بنفسه.</blockquote>
-<p class="say">ونهتم إنك تفهم خطتك وتطمّن قبل أي علاج.</p>
-<div class="go"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a></div></div></div>
-<section class="res paper"><div class="wrap"><h2>من حالاتنا</h2>
-<div class="cases" id="cases"><div class="tabs" role="tablist" hidden><button class="tab" type="button" role="tab" id="tab-w" aria-controls="case-w" aria-selected="true">حالة نسائية</button><button class="tab" type="button" role="tab" id="tab-m" aria-controls="case-m" aria-selected="false">حالة رجالية</button></div>
-<figure class="ba woman" id="case-w"><div class="pair"><div class="shot bef"><img src="/assets/ba-c1-0.webp" alt="قبل العلاج — حالة نسائية" width="900" height="988" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c1-1.webp" alt="بعد العلاج — حالة نسائية" width="589" height="676" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption><b>حالة نسائية</b><span>متابعة بالقياس والتصوير الموحّد</span></figcaption></figure>
-<figure class="ba man" id="case-m"><div class="pair"><div class="shot bef"><img src="/assets/ba-c0-0.webp" alt="قبل العلاج — حالة رجالية" width="900" height="866" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c0-1.webp" alt="بعد العلاج — حالة رجالية" width="900" height="790" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption><b>حالة رجالية</b><span>خطة علاجية بعد تشخيص بالتريكوسكوب</span></figcaption></figure></div>
-<p class="disc">* النتائج تختلف من شخص لآخر حسب الحالة والالتزام بالعلاج.</p></div></section>
-<script>
-(function(){
-  var box=document.getElementById('cases'); if(!box) return;
-  var bar=box.querySelector('.tabs'), tabs=[].slice.call(box.querySelectorAll('.tab')), cards=[].slice.call(box.querySelectorAll('.ba'));
-  if(!bar||tabs.length!==cards.length) return;
-  function show(n){ tabs.forEach(function(b,i){ var on=i===n; b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; cards[i].hidden=!on }) }
-  tabs.forEach(function(b,i){
-    cards[i].setAttribute('role','tabpanel'); cards[i].setAttribute('aria-labelledby',b.id);
-    b.addEventListener('click',function(){ show(i) });
-    b.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); var n=(i+1)%tabs.length; show(n); tabs[n].focus() } });
-  });
-  // once the first case is on screen, fetch the second so that the switch is instant
-  var img=cards[0].querySelector('img');
-  function warm(){ [].forEach.call(cards[1].querySelectorAll('img'),function(x){ x.loading='eager' }) }
-  if(img.complete&&img.naturalWidth) warm(); else img.addEventListener('load',warm);
-  show(0); bar.hidden=false;
-})();
-</script>
-<dl class="facts wrap" style="padding:0"><div><dt>الفحص</dt><dd>بالمنظار مع صور</dd></div><div><dt>التحاليل</dt><dd>إذا احتجت</dd></div><div><dt>الخطة</dt><dd>مكتوبة وواضحة</dd></div><div><dt>المتابعة</dt><dd>نقارن بالصور</dd></div></dl>
-<section class="band"><div class="wrap prose"><h2>وش نقدر نغيّر لك؟</h2><ul class='dots'><li>تعرف سبب التساقط بالضبط، بدل التخمين.</li><li>تشوف الفرق بعينك: نصوّر فروتك اليوم ونقارن في كل مراجعة.</li><li>خطة بسيطة تمشي مع يومك ودوامك.</li><li>تطمّن إن فيه شي نقدر نسويه طالما البصيلات موجودة.</li></ul><p><b>بصراحة:</b> الشعر يبي صبر. التحسن الواضح ياخذ شهور، وأحياناً يزيد التساقط أول أسابيع العلاج، وهذا جزء من الشغل.</p></div></section>
-<section class="band night"><div class="wrap"><h2>وش تحصل في زيارتك الأولى؟</h2><ol class="offer"><li><b>نسمع قصتك:</b> متى بدأ التساقط، وش جربت قبل، والتاريخ العائلي.</li><li><b>فحص فروة الرأس بالمنظار:</b> نشوف البصيلات عن قرب، ونصوّر الفروة عشان نقارن في كل مراجعة.</li><li><b>تحاليل مركّزة إذا احتجت:</b> الحديد وفيتامين د والغدة والهرمونات، لأن أي نقص يطوّل التساقط.</li><li><b>تشخيص واضح بكلام بسيط:</b> وراثي، تساقط مؤقت، ثعلبة، أو سبب ثاني، وليش صار.</li><li><b>خطة مكتوبة تناسبك:</b> علاج في البيت، وجلسات للفروة في العيادة إذا احتجت، ومواعيد متابعة.</li></ol><div class="cta-in"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a><a class="cb" href="#callback">أو خلنا نتصل عليك</a></div></div></section>
-<section class="band"><div class="wrap prose"><h2>الحالات اللي نشوفها كل يوم</h2><p>التساقط مو نوع واحد، وكل نوع له علاج مختلف. عشان كذا التشخيص الصحيح هو أول خطوة، مو تجربة زيوت وشامبوهات.</p><div class="areas"><span>الصلع الوراثي عند الرجال</span><span>خفة الشعر عند النساء</span><span>التساقط الشديد المفاجئ</span><span>التساقط بعد التنحيف أو المرض</span><span>الثعلبة</span><span>تساقط مع حكة أو قشرة</span></div></div></section>
-<section class="band"><div class="wrap two">
-  <div><h2>يناسبك تراجعنا إذا</h2><ul class="dots"><li>التساقط مستمر أكثر من ٣ شهور</li><li>الفرق صار أعرض، أو المقدمة بدأت ترجع</li><li>صرت تشوف فروة الرأس بوضوح تحت الإضاءة</li><li>عندك تاريخ عائلي لخفة الشعر</li></ul></div>
-  <div><h2>لا تتأخر إذا</h2><ul class="dots no"><li>بقعة فاضية ظهرت فجأة</li><li>تساقط مع حكة أو احمرار أو ألم في الفروة</li><li>تساقط في الحواجب أو اللحية مع شعر الراس</li></ul></div>
+<div class="first"><div class="col"><div class="go"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a></div></div></div></div>
+<section class="me"><div class="col">
+<h2>مين أنا؟</h2>
+<p>أنا د. محمد القحطاني، استشاري الشعر. البورد السعودي، وزمالة كندية. أفحصك وأشرح لك بنفسي في عيادة نويا بالرياض.</p>
+<h2>وش أقدر أسوي لك؟</h2>
+<ul class="can"><li>أفحص فروتك بالمنظار وأعرف سبب التساقط.</li><li>أعطيك خطة مكتوبة وواضحة تناسبك.</li><li>أتابعك، ونقارن بالصور في كل مراجعة.</li></ul>
 </div></section>
-<section class="band"><div class="wrap"><h2>وش تتوقع؟</h2><ol class="steps"><li><b>الفحص</b>نسمع قصتك ونفحص الفروة بالمنظار.</li><li><b>التشخيص</b>نشرح لك نوع التساقط وسببه بكلام بسيط.</li><li><b>الخطة</b>خطة مكتوبة تبدأ فيها من بكرة.</li><li><b>المتابعة</b>نشوفك في مراجعة ونقارن بالصور.</li></ol></div></section>
-<section class="band" id="callback"><div class="wrap">
-  <h2>تبي نتصل عليك؟</h2>
-  <p class="note" style="margin-bottom:18px">اكتب اسمك ورقم جوالك، والتنسيق يتصل عليك في أوقات العيادة ويرتب موعدك.</p>
-  <form class="lead-form" id="leadForm" novalidate>
-    <label>الاسم<input name="name" autocomplete="name" required></label>
-    <label>رقم الجوال<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right" required></label>
-    <label>وش تبي تعالج؟<select name="line"><option>تساقط الشعر</option><option>الصلع الوراثي</option><option>خفة الشعر</option><option>الثعلبة</option><option>مو متأكد</option></select></label>
-    <p class="err" id="leadErr" role="alert"></p>
-    <button type="submit">أبغى أحد يتصل علي</button>
-    <small>رقمك يُستخدم بس للتواصل معك بخصوص موعدك.</small>
-  </form>
-  <div class="thanks" id="leadThanks" role="status"><b>وصلنا طلبك.</b> بيتصل عليك التنسيق في أقرب وقت خلال أوقات العيادة.</div>
+<section class="paper"><div class="col">
+<h2>من حالاتنا</h2>
+<figure class="ba woman"><div class="pair"><div class="shot bef"><img src="/assets/ba-c1-0.webp" alt="قبل العلاج — حالة نسائية" width="900" height="988" loading="lazy" decoding="async"><span class="pill">قبل</span></div><div class="shot aft"><img src="/assets/ba-c1-1.webp" alt="بعد العلاج — حالة نسائية" width="589" height="676" loading="lazy" decoding="async"><span class="pill">بعد</span></div></div><figcaption>حالة نسائية · متابعة بالقياس والتصوير الموحّد<small class="disc">* النتائج تختلف من شخص لآخر حسب الحالة والالتزام بالعلاج.</small></figcaption></figure>
+<div class="go"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a></div>
 </div></section>
-<section class="band" id="questions"><div class="wrap"><h2>أسئلة توصلنا كل يوم عن تساقط الشعر، وجوابها</h2>
-<details open><summary>فيه أمل شعري يرجع؟</summary><p>طالما البصيلات موجودة، فيه شي نقدر نسويه. وكل ما بدينا بدري كان أفضل، لأن العلاج يحافظ على الشعر الموجود أكثر من إنه يرجّع شعر راح من سنين. الفحص بالمنظار يوضّح لنا وش الممكن في حالتك.</p></details>
-<details><summary>كم سعر الكشف والجلسات؟</summary><p>التنسيق يعطيك سعر الكشف، وأسعار الجلسات يحددها الدكتور بعد الفحص لأنها تختلف حسب حالتك.</p></details>
-<details><summary>أقدر أرسل صور بدل الزيارة؟</summary><p>لا. التشخيص يحتاج فحص الفروة بالمنظار في العيادة، وبعدها نتابع معك.</p></details>
-<details><summary>هل لازم تحاليل؟</summary><p>مو دايم. نطلبها إذا الفحص أو قصتك تشير لسبب داخلي، وأي نقص نعالجه لأنه يطوّل التساقط.</p></details>
-<details><summary>متى أشوف تحسن؟</summary><p>التساقط عادةً يخف خلال أسابيع إلى شهور حسب السبب، والكثافة تحتاج وقت أطول. عشان كذا نقارن بالصور في كل مراجعة.</p></details>
-<details><summary>التساقط زاد أول العلاج، طبيعي؟</summary><p>إيه، أحياناً يزيد التساقط أول أسابيع العلاج، وهذي علامة إن العلاج بدأ يشتغل. يوقف خلال أسابيع، فنكمّل ونتابع بالصور.</p></details>
-<details><summary>لازم أستمر على العلاج طول العمر؟</summary><p>يعتمد على نوع التساقط ونوع العلاج. التساقط المؤقت علاجه له مدة وتنتهي، والوراثي يحتاج استمرار عشان نحافظ على النتيجة. نوضّح لك هذا من أول زيارة.</p></details>
-<details><summary>أحتاج جلسات للفروة، ولا يكفي علاج البيت؟</summary><p>يعتمد على حالتك. بعض الحالات يكفيها علاج في البيت، وبعضها نضيف لها جلسات للفروة في العيادة. الدكتور يحدد بعد الفحص، والجلسات تكون مع العلاج مو بداله.</p></details>
-<details><summary>العلاج للرجال والنساء؟</summary><p>إيه. نشوف الرجال والنساء، وكل واحد له خطة حسب نوع التساقط عنده.</p></details>
-<details><summary>مين بيفحصني، ووين العيادة؟</summary><p>د. محمد القحطاني بنفسه: يفحصك ويشرح لك ويسوي الجلسة بنفسه. والعيادة في نويا، حي النخيل، الرياض.</p></details>
-<div class="cta-in"><a class="wa wa-in" href="#" rel="noopener">احجز موعدك عبر واتساب</a><a class="cb" href="#callback">أو خلنا نتصل عليك</a></div></div></section>
+<section class="info"><div class="col"><p><b>تبي تفاصيل أكثر؟</b><a href="/conditions/aga/">الصلع الوراثي</a> <a href="/conditions/telogen-effluvium/">التساقط المؤقت</a> <a href="/conditions/alopecia-areata/">الثعلبة</a> <a href="/conditions/mens-hair-loss-riyadh/">تساقط الشعر عند الرجال</a> <a href="/conditions/womens-hair-loss-riyadh/">تساقط الشعر عند النساء</a></p></div></section>
 </main>
 <footer class="wrap">
-  <nav aria-label="صفحات الشعر"><a href='/conditions/aga/'>الصلع الوراثي</a><a href='/conditions/telogen-effluvium/'>التساقط المؤقت</a><a href='/conditions/alopecia-areata/'>الثعلبة</a><a href='/conditions/mens-hair-loss-riyadh/'>تساقط الشعر عند الرجال</a><a href='/conditions/womens-hair-loss-riyadh/'>تساقط الشعر عند النساء</a></nav>
   <p class="note">التشخيص حضوري في الرياض مع د. محمد القحطاني. المعلومات هنا للتثقيف ولا تغني عن الفحص، والنتيجة تختلف من شخص لشخص.</p>
   <p class="note" style="font-size:13px;margin-top:6px">نستخدم أدوات قوقل وميتا وسناب شات وتيك توك عشان نعرف كم زيارة وحجز يجينا من الإعلانات، بدون أي أسماء أو أرقام جوال.</p>
 </footer>
 <div class="bar"><div class="wrap">
   <small>فحص حضوري في الرياض</small>
   <div class="acts">
-    <a class="cb" href="#callback">نتصل عليك؟</a>
     <a class="call" id="call-hair-loss-e" href="tel:+966500098821"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>اتصال</a>
     <a class="wa" id="wa-hair-loss-e" href="https://wa.me/966500098821?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%84%D8%AA%D8%B3%D8%A7%D9%82%D8%B7%20%D8%A7%D9%84%D8%B4%D8%B9%D8%B1" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>احجز موعدك</a>
   </div>
@@ -312,9 +177,6 @@ section.band.night:nth-of-type(n){background:#1E1C1A;color:#FAFAF7;border-bottom
   var LINE='hair-loss-e', VER='E', LINE_AR='تساقط الشعر', LETTER='H', LCODE='HAIR', TTCODE='HR', WA_TEXT="مرحبا، أبغى أحجز موعد لتساقط الشعر";
   // ===== shared settings (same on all four pages) =====
   var PHONE='966500098821';
-  // callback form: name + phone go ONLY here (callback sheet), as before
-  var FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSd3g9MuypFfkrn9O0tdzzYjrdY3c_xFYjofgrMQSugbRVX2Lw/formResponse';
-  var F={name:'entry.67612867',phone:'entry.2087650039',line:'entry.1710136460',src:'entry.480254756'};
   // taps sheet "نقرات صفحات التجميل": one row per WhatsApp tap, call tap and form send. No names, no phone numbers.
   var TAP_URL='https://docs.google.com/forms/d/e/1FAIpQLSd2X29DXk5GUTEtzT_tdt8cv6VVHUsd8LHYw8nYaCdtVscxkA/formResponse';
   var T={code:'entry.71998900',page:'entry.2120169931',action:'entry.1772911543',source:'entry.162153185',campaign:'entry.146993512',adgroup:'entry.1293726606',ad:'entry.1937931488',keyword:'entry.1593868158',campaign_id:'entry.314695533',adgroup_id:'entry.2002607353',ad_id:'entry.136756036',placement:'entry.1242042818',idtype:'entry.524366642',clickid:'entry.161787212',clickdate:'entry.281333259',fbc:'entry.185361569',fbp:'entry.589562530',secs:'entry.1089221934',device:'entry.1626553945'};
@@ -416,24 +278,6 @@ section.band.night:nth-of-type(n){background:#1E1C1A;color:#FAFAF7;border-bottom
     if(TIKTOK_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TIKTOK_ID);ttq.page();ttq.track('ViewContent',{content_category:TTCODE},{event_id:code+'-view'})}(window,document,'ttq')}
     if(SNAP_ID){(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var s='script',r=t.createElement(s);r.async=!0;r.src=n;var u=t.getElementsByTagName(s)[0];u.parentNode.insertBefore(r,u);})(window,document,'https://sc-static.net/scevent.min.js');snaptr('init',SNAP_ID,{});snaptr('track','PAGE_VIEW');}
     if(META_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,META_ID);fbq('init',META_ID);fbq('track','PageView')}
-  });
-
-  // 7) callback form: name + phone to the callback sheet only; a row without them to the taps sheet
-  var form=document.getElementById('leadForm'), err=document.getElementById('leadErr');
-  form.line.value=LINE_AR;
-  form.addEventListener('submit',function(e){
-    e.preventDefault(); err.textContent='';
-    var name=form.name.value.trim(), raw=form.phone.value.replace(/[^0-9٠-٩+]/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
-    var m=raw.match(/^(?:\+?966|00966|0)?(5\d{8})$/);
-    if(name.length<2){err.textContent='اكتب اسمك لو سمحت';form.name.focus();return}
-    if(!m){err.textContent='اكتب رقم جوال سعودي صحيح، مثل 05xxxxxxxx';form.phone.focus();return}
-    var src=['رمز '+code,'قناة نموذج','صفحة '+LINE,'مصدر '+source+(camp?'/'+camp:'')+(adgroup?'/'+adgroup:'')+(adLabel?'/'+adLabel:'')].concat(keyword?['كلمة '+keyword]:[]).concat(idtype?[idtype+' '+s[idtype]]:[]).join(' | ');
-    var fd=new URLSearchParams(); fd.append(F.name,name); fd.append(F.phone,'+966'+m[1]); fd.append(F.line,form.line.value); fd.append(F.src,src);
-    form.querySelector('button').disabled=true;
-    fetch(FORM_URL,{method:'POST',mode:'no-cors',body:fd}).catch(function(){}).finally(function(){
-      form.style.display='none'; document.getElementById('leadThanks').style.display='block';
-    });
-    if(row('form')) fire('form');
   });
 }
 </script>
