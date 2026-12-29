@@ -156,3 +156,15 @@
     if (a) tagLink(a);
   }, true);
 })();
+
+/*
+ * Visitor recordings: loads /assets/recording.js (all settings live there).
+ */
+(function () {
+  if (window.__mqRecLoader || window.__mqRecording) return;
+  window.__mqRecLoader = true;
+  var s = document.createElement('script');
+  s.src = '/assets/recording.js';
+  s.async = true;
+  document.head.appendChild(s);
+})();
