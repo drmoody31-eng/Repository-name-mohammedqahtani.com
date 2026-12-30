@@ -1652,6 +1652,25 @@ align-items: start;
 
 @media (min-width: 1101px) and (max-width: 1440px) { .site-header .brand-role { display: none; } .desktop-nav.nav-tight { gap: 10px; } }
 @media (min-width: 1101px) and (max-width: 1220px) { .desktop-nav.nav-tight { gap: 8px; font-size: 11px; } .site-header .header-cta { padding-inline: 14px; } }
+/* hair loss self-test banner, under the hero (2026-12-30) */
+.test-banner { position: relative; z-index: 10; background: var(--ink); padding: 6px var(--page-pad) 26px; }
+.test-link { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); padding: 14px clamp(14px, 2vw, 24px); border: 1px solid rgba(197,154,108,.55); border-radius: 20px; background: rgba(197,154,108,.09); color: var(--paper, #f8f5ef); text-decoration: none; transition: background .25s ease, border-color .25s ease; }
+.test-link:hover { background: rgba(197,154,108,.17); border-color: var(--accent); }
+.test-pics { display: flex; flex: none; }
+.test-pics img { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); }
+.test-pics img + img { margin-inline-start: -18px; }
+.test-copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.test-kicker { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.test-title { font-family: var(--font-display); font-size: clamp(19px, 2.1vw, 28px); font-weight: 600; line-height: 1.4; }
+.test-sub { font-size: 15px; color: var(--muted-dark, #aab3bd); line-height: 1.6; }
+.test-go { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 700; font-size: 15px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .test-banner { padding: 4px var(--page-pad) 22px; }
+  .test-link { flex-wrap: wrap; gap: 12px 14px; padding: 14px; }
+  .test-pics img { width: 52px; height: 52px; }
+  .test-sub { display: none; }
+  .test-go { width: 100%; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1884,6 +1903,19 @@ aria-hidden="true">
 </div>
 
 <div class="hero-scroll" aria-hidden="true">Scroll</div>
+</section>
+
+<section class="test-banner theme-dark" id="hair-test" aria-label="Hair loss self-test">
+<div class="lang-ar"><a class="test-link" href="/hair-test/">
+<span class="test-pics" aria-hidden="true"><img src="/hair-test/thumb-man.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"><img src="/hair-test/thumb-woman.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+<span class="test-copy"><span class="test-kicker">اختبار مجاني · دقيقة ونص</span><span class="test-title">صلع وراثي ولا تساقط كربي؟</span><span class="test-sub">10 أسئلة قصيرة توضّح لك الفرق، ونقول لك إجاباتك تميل لأي نوع.</span></span>
+<span class="test-go">نبدأ الاختبار ←</span>
+</a></div>
+<div class="lang-en"><a class="test-link" href="/hair-test/?lang=en">
+<span class="test-pics" aria-hidden="true"><img src="/hair-test/thumb-man.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"><img src="/hair-test/thumb-woman.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+<span class="test-copy"><span class="test-kicker">Free test · 90 seconds</span><span class="test-title">Genetic hair loss, or temporary shedding?</span><span class="test-sub">Ten short questions show the difference and which type your answers lean toward.</span></span>
+<span class="test-go">Start the test →</span>
+</a></div>
 </section>
 
 <section class="proof-strip theme-dark" aria-label="Practice statistics">
