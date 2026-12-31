@@ -8,6 +8,14 @@
  * replaced with stars in the visitor's own browser before anything is sent.
  * WhatsApp chats happen outside the site and are never seen.
  *
+ * Two plain counts are also sent (added 31 Dec 2026):
+ *  - whatsapp_tap: a tap on any WhatsApp button, with where the button sits
+ *    (top bar, floating button, or how far down the page) and its style name.
+ *  - form_send_press: a press on a form's send button, with the form's name.
+ *    On the ad pages this counts every press, also one the page then turns
+ *    back for a missing field.
+ * Neither carries a name, a phone number, typed text or the WhatsApp link.
+ *
  * Settings:
  *  - persistence 'sessionStorage': no cookies; the visit id lives only until
  *    the tab is closed, so a returning visitor is not recognised.
@@ -37,4 +45,39 @@
       maskAllInputs: true
     }
   });
+
+  var WA = 'a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com/send"]';
+
+  function where(el) {
+    var n = el, fixed = false, pct = null;
+    try {
+      while (n && n.nodeType === 1 && n !== document.body) {
+        var pos = window.getComputedStyle(n).position;
+        if (pos === 'fixed' || pos === 'sticky') { fixed = true; break; }
+        n = n.parentNode;
+      }
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) || 1;
+      pct = Math.round(100 * (el.getBoundingClientRect().top + window.pageYOffset) / h);
+    } catch (err) {}
+    var top = !!(el.closest && el.closest('header, nav'));
+    return {
+      place: top ? 'top bar' : (fixed ? 'floating button' : 'in page'),
+      page_pct: (top || fixed) ? null : pct,
+      button: String(el.className || '').slice(0, 40)
+    };
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(WA) : null;
+    if (!t) return;
+    try { posthog.capture('whatsapp_tap', where(t), { send_instantly: true }); } catch (err) {}
+  }, true);
+
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM') return;
+    try {
+      posthog.capture('form_send_press', { form: String(f.id || f.className || 'form').slice(0, 40) }, { send_instantly: true });
+    } catch (err) {}
+  }, true);
 })();
